@@ -47,9 +47,9 @@ Temel tablolar:
 - [x] Navbar oluşturuldu
 - [x] Bootstrap kullanılmaya başlandı
 - [x] Karanlık / aydınlık tema eklendi
-- [ ] Oyun kartlarının geliştirilmesi
-- [ ] Gerçek oyun görsellerinin eklenmesi
-- [ ] Arama ve filtreleme arayüzü
+- [x] Oyun kartlarının geliştirilmesi
+- [x] Gerçek oyun görsellerinin eklenmesi
+- [x] Arama ve filtreleme arayüzü
 
 ## 🚧 Proje Durumu
 
