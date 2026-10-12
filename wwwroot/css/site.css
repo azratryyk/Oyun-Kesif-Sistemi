@@ -1,0 +1,471 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+/* ===== NeOynasak Tema ve Neon Tasarim ===== */
+
+html[data-bs-theme="dark"] {
+    --neo-bg: #0b0f16;
+    --neo-surface: #111722;
+    --neo-text: #f4f5ff;
+    --neo-muted: #b9c0d2;
+    --neo-border: #293246;
+}
+
+html[data-bs-theme="light"] {
+    --neo-bg: #f3f5fb;
+    --neo-surface: #ffffff;
+    --neo-text: #20263a;
+    --neo-muted: #596579;
+    --neo-border: #dce2ed;
+}
+
+body {
+    background-color: var(--neo-bg);
+    color: var(--neo-text);
+    transition: background-color 0.25s, color 0.25s;
+}
+
+h1, h2, h3, h4, h5,
+.card-title {
+    color: var(--neo-text);
+    font-weight: 800;
+}
+
+p, small, .text-muted, .lead {
+    color: var(--neo-muted) !important;
+}
+
+.navbar {
+    border-bottom: 1px solid var(--neo-border);
+    transition: background-color 0.25s;
+}
+
+html[data-bs-theme="dark"] .navbar {
+    background-color: #0c101b !important;
+    box-shadow: 0 4px 25px rgba(85, 55, 255, 0.12);
+}
+
+html[data-bs-theme="light"] .navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(30, 40, 70, 0.07);
+}
+
+.navbar-brand {
+    color: var(--neo-text) !important;
+    font-weight: 800;
+}
+
+.nav-link {
+    color: var(--neo-muted) !important;
+}
+
+    .nav-link:hover {
+        color: #8c70ff !important;
+    }
+
+.card {
+    background-color: var(--neo-surface) !important;
+    color: var(--neo-text) !important;
+    border: 1px solid var(--neo-border) !important;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: #8065ff !important;
+        box-shadow: 0 8px 26px rgba(103, 75, 255, 0.18);
+    }
+
+    .card img {
+        object-fit: cover;
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, #6550ff, #8748ff);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #7867ff, #9b60ff);
+        box-shadow: 0 0 18px rgba(117, 80, 255, 0.35);
+    }
+
+.form-control,
+.form-select {
+    background-color: var(--neo-surface);
+    color: var(--neo-text);
+    border: 1px solid var(--neo-border);
+    border-radius: 10px;
+}
+
+    .form-control::placeholder {
+        color: var(--neo-muted);
+        opacity: 0.85;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: var(--neo-surface);
+        color: var(--neo-text);
+        border-color: #8065ff;
+        box-shadow: 0 0 0 0.2rem rgba(128, 101, 255, 0.18);
+    }
+
+footer {
+    background-color: var(--neo-bg);
+    color: var(--neo-muted);
+    border-top: 1px solid var(--neo-border);
+}
+
+
+/* ===== Vahsi Bati Hero Alani ===== */
+
+.hero-western {
+    position: relative;
+    width: 100%;
+    min-height: 440px;
+    background-image: linear-gradient( 90deg, rgba(8, 12, 22, 0.96) 0%, rgba(8, 12, 22, 0.78) 42%, rgba(8, 12, 22, 0.12) 100% ), url('/images/hero-western.png');
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid #293246;
+}
+
+.hero-overlay {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+    .hero-content h1 {
+        max-width: 650px;
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+        color: #fff;
+    }
+
+        .hero-content h1 span {
+            background: linear-gradient(90deg, #b5a0ff, #7655ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+    .hero-content p {
+        max-width: 560px;
+        font-size: 1.15rem;
+        line-height: 1.6;
+        color: #e0e3ef !important;
+        margin-bottom: 24px;
+    }
+
+.hero-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 580px);
+    padding: 6px;
+    background: #f4f5fb;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+    .hero-search .search-icon {
+        padding-left: 12px;
+        color: #20263a;
+        font-size: 1.7rem;
+    }
+
+    .hero-search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #20263a;
+        font-size: 1rem;
+        padding: 12px 0;
+    }
+
+        .hero-search input::placeholder {
+            color: #8a91a3;
+        }
+
+    .hero-search button {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 25px;
+        color: white;
+        font-weight: 700;
+        background: linear-gradient(135deg, #6550ff, #8748ff);
+    }
+
+@media (max-width: 768px) {
+    .hero-western,
+    .hero-overlay {
+        min-height: 390px;
+    }
+
+    .hero-content {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+        }
+}
+
+/* Hero kenarlarini yumusatma */
+
+.hero-western {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    border: none;
+    background-color: #0b0f16;
+    background-image: linear-gradient( 90deg, #0b0f16 0%, rgba(11, 15, 22, 0.92) 18%, rgba(11, 15, 22, 0.45) 48%, rgba(11, 15, 22, 0.05) 75% ), linear-gradient( 0deg, #0b0f16 0%, transparent 22%, transparent 85%, rgba(11, 15, 22, 0.18) 100% ), url('/images/hero-western.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 480px;
+}
+
+.hero-overlay {
+    min-height: 480px;
+}
+
+
+/* Hero alanini ekran genisligine yay */
+.hero-western {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Yazilar ortali bir genislikte kalsin */
+.hero-content {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
+
+/* Hero sol tarafini guclendirme */
+
+.hero-content {
+    padding-left: 20px;
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+    .hero-content h1 {
+        font-size: clamp(3.2rem, 5.2vw, 5rem);
+        max-width: 700px;
+        margin-bottom: 22px;
+        text-shadow: 0 3px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-content p {
+        max-width: 600px;
+        font-size: 1.2rem;
+        line-height: 1.7;
+        margin-bottom: 26px;
+    }
+
+.hero-search {
+    width: min(100%, 650px);
+    min-height: 62px;
+}
+
+    .hero-search input {
+        font-size: 1.05rem;
+    }
+
+.hero-content .btn {
+    padding: 13px 24px;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        padding-left: 22px;
+    }
+
+        .hero-content h1 {
+            font-size: 3rem;
+        }
+}
+
+/* ===== Acik tema duzeltmeleri ===== */
+
+html[data-bs-theme="light"] body {
+    background-color: #f3f5fb;
+    color: #20263a;
+}
+
+html[data-bs-theme="light"] .hero-western {
+    background-color: #f3f5fb;
+    background-image: linear-gradient( 90deg, rgba(8, 12, 22, 0.97) 0%, rgba(8, 12, 22, 0.82) 35%, rgba(8, 12, 22, 0.15) 78% ), linear-gradient( 0deg, #f3f5fb 0%, rgba(243, 245, 251, 0) 28% ), url('/images/hero-western.png');
+}
+
+html[data-bs-theme="light"] .card {
+    background-color: #ffffff !important;
+    color: #20263a !important;
+    border-color: #dce2ed !important;
+    box-shadow: 0 5px 18px rgba(30, 40, 70, 0.06);
+}
+
+    html[data-bs-theme="light"] .card h5,
+    html[data-bs-theme="light"] .card-title {
+        color: #20263a !important;
+    }
+
+    html[data-bs-theme="light"] .card p,
+    html[data-bs-theme="light"] .card-text {
+        color: #596579 !important;
+    }
+
+html[data-bs-theme="light"] .hero-content h1 {
+    color: #ffffff;
+}
+
+html[data-bs-theme="light"] .hero-content p {
+    color: #e0e3ef !important;
+}
+
+/* Yatay tasma sorununu duzelt */
+.hero-western {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+/* ===== Hero son duzenleme ===== */
+
+.hero-western {
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    left: 50%;
+    margin-left: -50vw;
+    margin-right: 0;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: #0b0f16;
+    background-image: linear-gradient( 90deg, rgba(8, 12, 22, 0.96) 0%, rgba(8, 12, 22, 0.78) 35%, rgba(8, 12, 22, 0.15) 78%, rgba(8, 12, 22, 0.05) 100% ), url('/images/hero-western.png');
+    background-size: cover;
+    background-position: center 52%;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+}
+
+/* Hero altindaki beyaz solmayi kaldir */
+html[data-bs-theme="light"] .hero-western {
+    background-color: #0b0f16;
+    background-image: linear-gradient( 90deg, rgba(8, 12, 22, 0.96) 0%, rgba(8, 12, 22, 0.78) 35%, rgba(8, 12, 22, 0.15) 78%, rgba(8, 12, 22, 0.05) 100% ), url('/images/hero-western.png');
+}
+
+html[data-bs-theme="light"] .hero-content h1 {
+    color: #ffffff;
+}
+
+html[data-bs-theme="light"] .hero-content p {
+    color: #e0e3ef !important;
+}
+
+
+/* Sayfanin yatay tasmasini engelle */
+html,
+body {
+    overflow-x: hidden;
+}
+
+
+    /* Acik mavi tema */
+    html[data-bs-theme="light"] body {
+        background-color: #EAF1FC;
+        color: #20263A;
+    }
+
+    html[data-bs-theme="light"] .navbar {
+        background-color: #F8FAFF !important;
+    }
+
+    html[data-bs-theme="light"] .card {
+        background-color: #F8FAFF !important;
+        border-color: #D6E1F2 !important;
+    }
+
+    html[data-bs-theme="light"] footer {
+        background-color: #EAF1FC;
+    }

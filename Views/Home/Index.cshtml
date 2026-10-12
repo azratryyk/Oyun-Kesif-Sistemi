@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+
+<div class="hero-western">
+    <div class="hero-overlay">
+        <div class="container hero-content">
+            <h1>Bugün<br />Ne <span>Oynasak?</span></h1>
+
+            <p>
+                Ruh haline, ilgi alanlarına ve platformuna uygun
+                oyunları keşfet. Yeni favori oyunun burada seni bekliyor!
+            </p>
+
+            <form action="/Home/Games" method="get" class="hero-search">
+                <span class="search-icon">⌕</span>
+                <input type="text" name="search" placeholder="Oyun ara..." />
+                <button type="submit">Ara</button>
+            </form>
+
+            <a href="/Home/Games" class="btn btn-primary btn-lg mt-3">
+                🎲 Oyun Bul
+            </a>
+        </div>
+    </div>
+</div>
+
+
+    <div class="text-center mt-3 mb-4">
+    <span class="text-muted me-2">Oyun türleri:</span>
+
+    <button class="btn btn-outline-primary btn-sm m-1">Aksiyon</button>
+    <button class="btn btn-outline-primary btn-sm m-1">Macera</button>
+    <button class="btn btn-outline-primary btn-sm m-1">FPS</button>
+    <button class="btn btn-outline-primary btn-sm m-1">RPG</button>
+    <button class="btn btn-outline-primary btn-sm m-1">Simülasyon</button>
+    <button class="btn btn-outline-primary btn-sm m-1">Strateji</button>
+</div>
+
+    <hr class="my-5">
+
+    <h2 class="text-center mb-4">🔥 Popüler Oyunlar</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                <img src="~/images/Minecraft.jpg"
+     class="card-img-top"
+     alt="Minecraft"
+     style="height: 220px; object-fit: cover;">
+                <div class="card-body">
+                    <h3 class="card-title"> Minecraft</h3>
+                    <p class="card-text">
+                        Açık dünya, keşif ve yaratıcılık odaklı oyun.
+                    </p>
+                    <span class="badge bg-success">4.8 ⭐</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="~/images/Valorant.png"
+     class="card-img-top"
+     alt="Valorant"
+     style="height: 220px; object-fit: cover;">
+                <div class="card-body">
+                    <h3 class="card-title"> Valorant</h3>
+                    <p class="card-text">
+                        Rekabetçi ve takım tabanlı FPS oyunu.
+                    </p>
+                    <span class="badge bg-success">4.6 ⭐</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="~/images/Rdr%202.jpg"
+     class="card-img-top"
+     alt="Red Dead Redemption 2"
+     style="height: 220px; object-fit: cover;">
+                <div class="card-body">
+                    <h3 class="card-title"> Red Dead Redemption 2</h3>
+                    <p class="card-text">
+                        Hikâye ve açık dünya odaklı macera oyunu.
+                    </p>
+                    <span class="badge bg-success">4.9 ⭐</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
