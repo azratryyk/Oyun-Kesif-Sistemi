@@ -20,34 +20,35 @@
 
                 <div class="col-md-5">
                     <input type="text"
+                           id="gameSearch"
                            class="form-control"
                            placeholder="Oyun adı ara...">
                 </div>
 
                 <div class="col-md-3">
-                    <select class="form-select">
-                        <option selected>Oyun türü seç</option>
-                        <option>Aksiyon</option>
-                        <option>Macera</option>
-                        <option>FPS</option>
-                        <option>RPG</option>
-                        <option>Simülasyon</option>
-                        <option>Strateji</option>
+                    <select class="form-select" id="turFiltresi">
+                        <option value="">Tüm türler</option>
+                        <option value="Aksiyon">Aksiyon</option>
+                        <option value="Macera">Macera</option>
+                        <option value="FPS">FPS</option>
+                        <option value="RPG">RPG</option>
+                        <option value="Simülasyon">Simülasyon</option>
+                        <option value="Strateji">Strateji</option>
                     </select>
                 </div>
 
                 <div class="col-md-3">
-                    <select class="form-select">
-                        <option selected>Platform seç</option>
-                        <option>PC</option>
-                        <option>PlayStation</option>
-                        <option>Xbox</option>
-                        <option>Nintendo Switch</option>
+                    <select class="form-select" id="platformFiltresi">
+                        <option value="">Tüm platformlar</option>
+                        <option value="PC">PC</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                        <option value="Nintendo Switch">Nintendo Switch</option>
                     </select>
                 </div>
 
                 <div class="col-md-1 d-grid">
-                    <button class="btn btn-primary">🔎</button>
+                    <button type="button" id="searchButton" class="btn btn-primary">🔎</button>
                 </div>
 
             </div>
@@ -70,6 +71,9 @@
 
                 <div class="card-body">
                     <h4>Minecraft</h4>
+                    <button type="button" class="btn btn-outline-danger favori-btn mb-2">
+                        ♡ Favorilere ekle
+                    </button>
                     <p class="text-body-secondary">
                         Keşfet, inşa et ve kendi dünyanı oluştur.
                     </p>
@@ -88,6 +92,9 @@
 
                 <div class="card-body">
                     <h4>Valorant</h4>
+                    <button type="button" class="btn btn-outline-danger favori-btn mb-2">
+                        ♡ Favorilere ekle
+                    </button>
                     <p class="text-body-secondary">
                         Takımınla mücadele et ve stratejini göster.
                     </p>
@@ -106,6 +113,9 @@
 
                 <div class="card-body">
                     <h4>Red Dead Redemption 2</h4>
+                    <button type="button" class="btn btn-outline-danger favori-btn mb-2">
+                        ♡ Favorilere ekle
+                    </button>
                     <p class="text-body-secondary">
                         Vahşi Batı'da hikâye dolu bir maceraya atıl.
                     </p>
@@ -118,3 +128,88 @@
     </div>
 
 </div>
+
+<script>
+    const aramaKutusu = document.querySelector('input[placeholder="Oyun adı ara..."]');
+    const turFiltresi = document.getElementById('turFiltresi');
+    const platformFiltresi = document.getElementById('platformFiltresi');
+    const oyunKartlari = document.querySelectorAll('.row.g-4 > div');
+
+    function oyunlariFiltrele() {
+        const aranan = aramaKutusu.value.toLowerCase().trim();
+        const secilenTur = turFiltresi.value.toLowerCase();
+        const secilenPlatform = platformFiltresi.value.toLowerCase();
+
+        oyunKartlari.forEach(function (kart) {
+            const metin = kart.innerText.toLowerCase();
+
+            const adUygun = metin.includes(aranan);
+            const turUygun = !secilenTur || metin.includes(secilenTur);
+
+            let platformUygun = true;
+
+      const platformlar = {
+        'minecraft': ['pc', 'playstation', 'xbox', 'nintendo switch', 'mobil'],
+        'valorant': ['pc', 'playstation 5', 'xbox series x/s'],
+        'red dead redemption 2': ['pc', 'playstation', 'xbox']
+    };
+
+    const oyunAdi = kart.innerText.toLowerCase();
+
+       if (secilenPlatform) {
+        const oyunPlatformlari = Object.keys(platformlar).find(function (ad) {
+            return oyunAdi.includes(ad);
+        });
+
+        platformUygun = oyunPlatformlari
+            ? platformlar[oyunPlatformlari].includes(secilenPlatform)
+            : false;
+    }
+
+            kart.style.display =
+                adUygun && turUygun && platformUygun ? '' : 'none';
+        });
+    }
+
+    aramaKutusu.addEventListener('input', oyunlariFiltrele);
+    turFiltresi.addEventListener('change', oyunlariFiltrele);
+    platformFiltresi.addEventListener('change', oyunlariFiltrele);
+
+    const favoriButonlari = document.querySelectorAll('.favori-btn');
+
+    let favoriler = JSON.parse(localStorage.getItem('favoriler') || '[]');
+
+    favoriButonlari.forEach(function (buton) {
+        const kart = buton.closest('.card-body');
+        const baslik = kart.querySelector('h4');
+        const oyunAdi = baslik.textContent.trim();
+
+        function butonuGuncelle() {
+            const favoride = favoriler.includes(oyunAdi);
+
+            buton.innerHTML = favoride
+                ? '♥ Favorilerde'
+                : '♡ Favorilere ekle';
+
+            buton.classList.toggle('btn-danger', favoride);
+            buton.classList.toggle('btn-outline-danger', !favoride);
+        }
+
+        butonuGuncelle();
+
+        buton.addEventListener('click', function () {
+            if (favoriler.includes(oyunAdi)) {
+                favoriler = favoriler.filter(function (oyun) {
+                    return oyun !== oyunAdi;
+                });
+            } else {
+                favoriler.push(oyunAdi);
+            }
+
+            localStorage.setItem('favoriler', JSON.stringify(favoriler));
+
+            butonuGuncelle();
+        });
+    });
+
+</script>

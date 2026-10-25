@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+
+<div class="container py-5">
+    <h1 class="mb-4"> Favorilerim</h1>
+    <p class="text-body-secondary">
+        Favorilerine eklediğin oyunlar burada görünecek.
+    </p>
+
+    <div id="favoriListesi" class="row g-4"></div>
+
+    <p id="bosMesaj" class="text-body-secondary" style="display:none;">
+        Henüz favori oyunun yok. Oyunlar sayfasından favori ekleyebilirsin!
+    </p>
+
+    <a href="/Home/Games" class="btn btn-primary mt-4">
+        Oyunları keşfet
+    </a>
+</div>
+
+<script>
+    const favoriler = JSON.parse(localStorage.getItem('favoriler') || '[]');
+    const liste = document.getElementById('favoriListesi');
+    const bosMesaj = document.getElementById('bosMesaj');
+
+    if (favoriler.length === 0) {
+        bosMesaj.style.display = 'block';
+    } else {
+        favoriler.forEach(function (oyun) {
+            const kart = document.createElement('div');
+            kart.className = 'col-md-4';
+
+            const govde = document.createElement('div');
+            const resim = document.createElement('img');
+
+            const oyunResimleri = {
+            'Minecraft': '/images/Minecraft.jpg',
+            'Valorant': '/images/Valorant.png',
+            'Red Dead Redemption 2': '/images/Rdr%202.jpg'
+             };
+
+            resim.src = oyunResimleri[oyun] || '';
+            resim.alt = oyun;
+            resim.className = 'card-img-top mb-3';
+            resim.style.height = '180px';
+            resim.style.objectFit = 'cover';
+
+            if (resim.src) {
+                 govde.appendChild(resim);
+                            }
+
+            govde.className = 'card h-100 p-3';
+
+            const baslik = document.createElement('h4');
+            baslik.textContent = oyun;
+
+            const mesaj = document.createElement('p');
+            mesaj.className = 'text-body-secondary';
+            mesaj.textContent = 'Favorilerine eklediğin oyun.';
+
+            const buton = document.createElement('button');
+            buton.className = 'btn btn-outline-danger';
+            buton.textContent = '♥ Favorilerden çıkar';
+
+            buton.addEventListener('click', function () {
+                const yeniFavoriler = JSON.parse(
+                    localStorage.getItem('favoriler') || '[]'
+                ).filter(function (ad) {
+                    return ad !== oyun;
+                });
+
+                localStorage.setItem('favoriler', JSON.stringify(yeniFavoriler));
+                kart.remove();
+
+                if (liste.children.length === 0) {
+                    bosMesaj.style.display = 'block';
+                }
+            });
+
+            govde.append(baslik, mesaj, buton);
+            kart.appendChild(govde);
+            liste.appendChild(kart);
+        });
+    }
+</script>
+

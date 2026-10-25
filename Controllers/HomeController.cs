@@ -14,6 +14,10 @@ namespace NeOynasak.Controllers
         {
             return View();
         }
+        public IActionResult Favorites()
+        {
+            return View();
+        }
 
         public IActionResult Privacy()
         {
