@@ -1,19 +1,56 @@
+
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using NeOynasak.Models;
-using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace NeOynasak.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly NeOynasakContext _context;
+
+        public HomeController(NeOynasakContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Index()
         {
             return View();
         }
-        public IActionResult Games()
+
+        public async Task<IActionResult> Games(int? genreId, int? platformId)
         {
-            return View();
+            var games = _context.Games
+                .Include(g => g.GameImages)
+                .AsQueryable();
+
+            if (genreId.HasValue)
+            {
+                games = games.Where(g => _context.GameGenres
+                    .Any(gg => gg.GameID == g.GameID &&
+                               gg.GenreID == genreId.Value));
+            }
+
+            if (platformId.HasValue)
+            {
+                games = games.Where(g => _context.GamePlatforms
+                    .Any(gp => gp.GameID == g.GameID &&
+                               gp.PlatformID == platformId.Value));
+            }
+
+            ViewBag.Genres = new SelectList(
+                await _context.Genres.ToListAsync(),
+                "GenreID", "GenreName", genreId);
+
+            ViewBag.Platforms = new SelectList(
+                await _context.Platforms.ToListAsync(),
+                "PlatformID", "PlatformName", platformId);
+
+            return View(await games.ToListAsync());
         }
+
         public IActionResult Favorites()
         {
             return View();
@@ -22,12 +59,6 @@ namespace NeOynasak.Controllers
         public IActionResult Privacy()
         {
             return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }

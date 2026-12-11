@@ -1,0 +1,52 @@
+﻿
+using Microsoft.EntityFrameworkCore;
+
+namespace NeOynasak.Models
+{
+    public class NeOynasakContext : DbContext
+    {
+        public NeOynasakContext(DbContextOptions<NeOynasakContext> options)
+            : base(options)
+        {
+        }
+        public DbSet<Game> Games { get; set; }
+        public DbSet<GameImage> GameImages { get; set; }
+        public DbSet<Genre> Genres { get; set; }
+
+        public DbSet<Platform> Platforms { get; set; }
+
+        public DbSet<GameGenre> GameGenres { get; set; }
+
+        public DbSet<GamePlatform> GamePlatforms { get; set; }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<GameImage>()
+                .HasKey(gi => gi.ImageID);
+
+            modelBuilder.Entity<GameImage>()
+                .HasOne(gi => gi.Game)
+                .WithMany(g => g.GameImages)
+                .HasForeignKey(gi => gi.GameID);
+
+            modelBuilder.Entity<GameGenre>()
+    .HasKey(gg => new { gg.GameID, gg.GenreID });
+
+            modelBuilder.Entity<GamePlatform>()
+                .HasKey(gp => new { gp.GameID, gp.PlatformID });
+
+            modelBuilder.Entity<GameGenre>()
+    .HasOne<Game>()
+    .WithMany()
+    .HasForeignKey(gg => gg.GameID);
+
+            modelBuilder.Entity<GamePlatform>()
+                .HasOne<Game>()
+                .WithMany()
+                .HasForeignKey(gp => gp.GameID);
+        }
+    }
+
+}
+
