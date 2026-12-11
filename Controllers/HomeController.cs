@@ -51,6 +51,20 @@ namespace NeOynasak.Controllers
             return View(await games.ToListAsync());
         }
 
+        public async Task<IActionResult> Details(int id)
+        {
+            var game = await _context.Games
+                .Include(g => g.GameImages)
+                .FirstOrDefaultAsync(g => g.GameID == id);
+
+            if (game == null)
+            {
+                return NotFound();
+            }
+
+            return View(game);
+        }
+
         public IActionResult Favorites()
         {
             return View();

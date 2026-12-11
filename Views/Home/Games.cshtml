@@ -20,8 +20,7 @@
 
             <div class="row g-3">
                 <div class="col-md-11">
-                    <input type="text"
-                           id="gameSearch"
+                    <input type="text" id="gameSearch"
                            class="form-control"
                            placeholder="Oyun adı ara...">
                 </div>
@@ -39,8 +38,7 @@
 
                     <div class="col-md-5">
                         <label class="form-label">Oyun Türü</label>
-                        <select name="genreId"
-                                class="form-select"
+                        <select name="genreId" class="form-select"
                                 asp-items="ViewBag.Genres">
                             <option value="">Tüm Türler</option>
                         </select>
@@ -48,8 +46,7 @@
 
                     <div class="col-md-5">
                         <label class="form-label">Platform</label>
-                        <select name="platformId"
-                                class="form-select"
+                        <select name="platformId" class="form-select"
                                 asp-items="ViewBag.Platforms">
                             <option value="">Tüm Platformlar</option>
                         </select>
@@ -79,23 +76,32 @@
             <div class="col-md-4 game-card">
                 <div class="card h-100 border-0 shadow-sm overflow-hidden">
 
-                    @if (game.GameImages.Any())
-                    {
-                        <img src="@game.GameImages.First().ImageURL"
-                             class="card-img-top"
-                             alt="@game.GameName"
-                             style="height:220px; object-fit:cover;">
-                    }
-                    else
-                    {
-                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
-                             style="height:220px;">
-                            Görsel bulunamadı
-                        </div>
-                    }
+                    <a asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-id="@game.GameID"
+                       class="text-decoration-none text-dark">
 
-                    <div class="card-body">
-                        <h4>@game.GameName</h4>
+                        @if (game.GameImages.Any())
+                        {
+                            <img src="@game.GameImages.First().ImageURL"
+                                 class="card-img-top"
+                                 alt="@game.GameName"
+                                 style="height:220px; object-fit:cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                 style="height:220px;">
+                                Görsel bulunamadı
+                            </div>
+                        }
+
+                        <div class="card-body">
+                            <h4>@game.GameName</h4>
+                        </div>
+                    </a>
+
+                    <div class="card-body pt-0">
 
                         <button type="button"
                                 class="btn btn-outline-danger favori-btn mb-2">
@@ -120,6 +126,13 @@
                                 @game.ReleaseDate.Value.ToString("dd.MM.yyyy")
                             </p>
                         }
+
+                        <a asp-controller="Home"
+                           asp-action="Details"
+                           asp-route-id="@game.GameID"
+                           class="btn btn-primary mt-2">
+                            Detayları Gör
+                        </a>
                     </div>
 
                 </div>
@@ -146,7 +159,6 @@
 
         oyunKartlari.forEach(function (kart) {
             const metin = kart.innerText.toLowerCase();
-
             kart.style.display = metin.includes(aranan) ? '' : 'none';
         });
     }
@@ -183,18 +195,12 @@
         buton.addEventListener('click', function () {
 
             if (favoriler.includes(oyunAdi)) {
-                favoriler = favoriler.filter(
-                    oyun => oyun !== oyunAdi
-                );
+                favoriler = favoriler.filter(oyun => oyun !== oyunAdi);
             } else {
                 favoriler.push(oyunAdi);
             }
 
-            localStorage.setItem(
-                'favoriler',
-                JSON.stringify(favoriler)
-            );
-
+            localStorage.setItem('favoriler', JSON.stringify(favoriler));
             butonuGuncelle();
         });
     });
