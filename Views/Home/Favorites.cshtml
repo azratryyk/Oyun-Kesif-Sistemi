@@ -1,88 +1,95 @@
-﻿
+﻿@model IEnumerable<NeOynasak.Models.Game>
+
 @{
     ViewData["Title"] = "Favorilerim";
 }
 
 <div class="container py-5">
-    <h1 class="mb-4"> Favorilerim</h1>
-    <p class="text-body-secondary">
-        Favorilerine eklediğin oyunlar burada görünecek.
-    </p>
 
-    <div id="favoriListesi" class="row g-4"></div>
+    <div class="mb-5">
+        <h1 class="display-5 fw-bold">❤️ Favorilerim</h1>
+        <p class="lead text-body-secondary">
+            Beğendiğin oyunları burada bulabilirsin!
+        </p>
+    </div>
 
-    <p id="bosMesaj" class="text-body-secondary" style="display:none;">
-        Henüz favori oyunun yok. Oyunlar sayfasından favori ekleyebilirsin!
-    </p>
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
 
-    <a href="/Home/Games" class="btn btn-primary mt-4">
-        Oyunları keşfet
-    </a>
-</div>
+            @foreach (var game in Model)
+            {
+                <div class="col-md-4 favorite-card">
+                    <div class="card h-100 border-0 shadow-sm overflow-hidden">
 
-<script>
-    const favoriler = JSON.parse(localStorage.getItem('favoriler') || '[]');
-    const liste = document.getElementById('favoriListesi');
-    const bosMesaj = document.getElementById('bosMesaj');
+                        @if (game.GameImages != null && game.GameImages.Any())
+                        {
+                            <img src="@game.GameImages.First().ImageURL"
+                                 class="card-img-top"
+                                 alt="@game.GameName"
+                                 style="height:220px; object-fit:cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                 style="height:220px;">
+                                Görsel bulunamadı
+                            </div>
+                        }
 
-    if (favoriler.length === 0) {
-        bosMesaj.style.display = 'block';
-    } else {
-        favoriler.forEach(function (oyun) {
-            const kart = document.createElement('div');
-            kart.className = 'col-md-4';
+                        <div class="card-body">
 
-            const govde = document.createElement('div');
-            const resim = document.createElement('img');
+                            <h4>@game.GameName</h4>
 
-            const oyunResimleri = {
-            'Minecraft': '/images/Minecraft.jpg',
-            'Valorant': '/images/Valorant.png',
-            'Red Dead Redemption 2': '/images/Rdr%202.jpg'
-             };
+                            <p class="text-body-secondary">
+                                @(game.Description ?? "Bu oyun hakkında henüz açıklama bulunmuyor.")
+                            </p>
 
-            resim.src = oyunResimleri[oyun] || '';
-            resim.alt = oyun;
-            resim.className = 'card-img-top mb-3';
-            resim.style.height = '180px';
-            resim.style.objectFit = 'cover';
-
-            if (resim.src) {
-                 govde.appendChild(resim);
+                            @if (!string.IsNullOrEmpty(game.Developer))
+                            {
+                                <span class="badge bg-secondary">
+                                    @game.Developer
+                                </span>
                             }
 
-            govde.className = 'card h-100 p-3';
+                            <div class="mt-3 d-flex flex-wrap gap-2">
 
-            const baslik = document.createElement('h4');
-            baslik.textContent = oyun;
+                                <a asp-controller="Home"
+                                   asp-action="Details"
+                                   asp-route-id="@game.GameID"
+                                   class="btn btn-primary">
+                                    Detayları Gör
+                                </a>
 
-            const mesaj = document.createElement('p');
-            mesaj.className = 'text-body-secondary';
-            mesaj.textContent = 'Favorilerine eklediğin oyun.';
+                                <button type="button"
+                                        class="btn btn-outline-danger remove-favorite-btn"
+                                        data-game-id="@game.GameID">
+                                    ♥ Favorilerden Çıkar
+                                </button>
 
-            const buton = document.createElement('button');
-            buton.className = 'btn btn-outline-danger';
-            buton.textContent = '♥ Favorilerden çıkar';
+                            </div>
 
-            buton.addEventListener('click', function () {
-                const yeniFavoriler = JSON.parse(
-                    localStorage.getItem('favoriler') || '[]'
-                ).filter(function (ad) {
-                    return ad !== oyun;
-                });
+                        </div>
+                    </div>
+                </div>
+            }
 
-                localStorage.setItem('favoriler', JSON.stringify(yeniFavoriler));
-                kart.remove();
-
-                if (liste.children.length === 0) {
-                    bosMesaj.style.display = 'block';
-                }
-            });
-
-            govde.append(baslik, mesaj, buton);
-            kart.appendChild(govde);
-            liste.appendChild(kart);
-        });
+        </div>
     }
-</script>
+    else
+    {
+        <div class="alert alert-info">
+            Henüz favori oyunun bulunmuyor.
+            <a asp-controller="Home" asp-action="Games">
+                Oyunları keşfetmek için tıkla.
+            </a>
+        </div>
+    }
 
+    <form id="antiForgeryForm">
+        @Html.AntiForgeryToken()
+    </form>
+
+</div>
+
+<script src="~/js/favorites.js" asp-append-version="true"></script>

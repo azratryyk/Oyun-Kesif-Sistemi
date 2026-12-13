@@ -1,8 +1,9 @@
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using NeOynasak.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using NeOynasak.Models;
+using System.Security.Claims;
 
 namespace NeOynasak.Controllers
 {
@@ -48,6 +49,18 @@ namespace NeOynasak.Controllers
                 await _context.Platforms.ToListAsync(),
                 "PlatformID", "PlatformName", platformId);
 
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            ViewBag.FavoriteGameIds = new List<int>();
+
+            if (userId != null)
+            {
+                ViewBag.FavoriteGameIds = await _context.Favorites
+                    .Where(f => f.UserID == int.Parse(userId))
+                    .Select(f => f.GameID)
+                    .ToListAsync();
+            }
+
             return View(await games.ToListAsync());
         }
 
@@ -58,16 +71,73 @@ namespace NeOynasak.Controllers
                 .FirstOrDefaultAsync(g => g.GameID == id);
 
             if (game == null)
-            {
                 return NotFound();
-            }
 
             return View(game);
         }
 
-        public IActionResult Favorites()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleFavorite(int gameId)
         {
-            return View();
+            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userIdValue == null)
+                return Unauthorized();
+
+            int userId = int.Parse(userIdValue);
+
+            var gameExists = await _context.Games
+                .AnyAsync(g => g.GameID == gameId);
+
+            if (!gameExists)
+                return NotFound();
+
+            var favorite = await _context.Favorites
+                .FirstOrDefaultAsync(f =>
+                    f.UserID == userId && f.GameID == gameId);
+
+            bool isFavorite;
+
+            if (favorite == null)
+            {
+                _context.Favorites.Add(new Favorite
+                {
+                    UserID = userId,
+                    GameID = gameId,
+                    AddedAt = DateTime.Now
+                });
+
+                isFavorite = true;
+            }
+            else
+            {
+                _context.Favorites.Remove(favorite);
+                isFavorite = false;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return Json(new { success = true, isFavorite });
+        }
+
+        public async Task<IActionResult> Favorites()
+        {
+            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userIdValue == null)
+                return RedirectToAction("Login", "Account");
+
+            int userId = int.Parse(userIdValue);
+
+            var games = await _context.Favorites
+                .Where(f => f.UserID == userId)
+                .Include(f => f.Game)
+                    .ThenInclude(g => g.GameImages)
+                .Select(f => f.Game)
+                .ToListAsync();
+
+            return View(games);
         }
 
         public IActionResult Privacy()

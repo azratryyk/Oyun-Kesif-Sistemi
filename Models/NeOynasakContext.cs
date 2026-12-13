@@ -17,6 +17,7 @@ namespace NeOynasak.Models
         public DbSet<GameGenre> GameGenres { get; set; }
         public DbSet<GamePlatform> GamePlatforms { get; set; }
         public DbSet<User> Users { get; set; }
+        public DbSet<Favorite> Favorites { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -52,6 +53,20 @@ namespace NeOynasak.Models
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
+
+            modelBuilder.Entity<Favorite>()
+                .HasKey(f => new { f.UserID, f.GameID });
+
+            modelBuilder.Entity<Favorite>()
+                .HasOne(f => f.User)
+                .WithMany()
+                .HasForeignKey(f => f.UserID);
+
+            modelBuilder.Entity<Favorite>()
+                .HasOne(f => f.Game)
+                .WithMany()
+                .HasForeignKey(f => f.GameID);
         }
     }
 }
+

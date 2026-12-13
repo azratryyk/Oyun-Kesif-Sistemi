@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Oyunları Keşfet";
+    var favoriteIds = ViewBag.FavoriteGameIds as List<int> ?? new List<int>();
 }
 
 <div class="container py-5">
@@ -20,13 +21,15 @@
 
             <div class="row g-3">
                 <div class="col-md-11">
-                    <input type="text" id="gameSearch"
+                    <input type="text"
+                           id="gameSearch"
                            class="form-control"
                            placeholder="Oyun adı ara...">
                 </div>
 
                 <div class="col-md-1 d-grid">
-                    <button type="button" id="searchButton"
+                    <button type="button"
+                            id="searchButton"
                             class="btn btn-primary">
                         🔎
                     </button>
@@ -38,7 +41,8 @@
 
                     <div class="col-md-5">
                         <label class="form-label">Oyun Türü</label>
-                        <select name="genreId" class="form-select"
+                        <select name="genreId"
+                                class="form-select"
                                 asp-items="ViewBag.Genres">
                             <option value="">Tüm Türler</option>
                         </select>
@@ -46,14 +50,16 @@
 
                     <div class="col-md-5">
                         <label class="form-label">Platform</label>
-                        <select name="platformId" class="form-select"
+                        <select name="platformId"
+                                class="form-select"
                                 asp-items="ViewBag.Platforms">
                             <option value="">Tüm Platformlar</option>
                         </select>
                     </div>
 
                     <div class="col-md-2 d-flex align-items-end">
-                        <button type="submit" class="btn btn-primary w-100">
+                        <button type="submit"
+                                class="btn btn-primary w-100">
                             Filtrele
                         </button>
                     </div>
@@ -73,6 +79,8 @@
 
         @foreach (var game in Model)
         {
+            bool favoride = favoriteIds.Contains(game.GameID);
+
             <div class="col-md-4 game-card">
                 <div class="card h-100 border-0 shadow-sm overflow-hidden">
 
@@ -99,13 +107,15 @@
                         <div class="card-body">
                             <h4>@game.GameName</h4>
                         </div>
+
                     </a>
 
                     <div class="card-body pt-0">
 
                         <button type="button"
-                                class="btn btn-outline-danger favori-btn mb-2">
-                            ♡ Favorilere ekle
+                                class="btn @(favoride ? "btn-danger" : "btn-outline-danger") favori-btn mb-2"
+                                data-game-id="@game.GameID">
+                            @(favoride ? "♥ Favorilerde" : "♡ Favorilere ekle")
                         </button>
 
                         <p class="text-body-secondary">
@@ -133,8 +143,8 @@
                            class="btn btn-primary mt-2">
                             Detayları Gör
                         </a>
-                    </div>
 
+                    </div>
                 </div>
             </div>
         }
@@ -148,60 +158,10 @@
         </div>
     }
 
+    <form id="antiForgeryForm">
+        @Html.AntiForgeryToken()
+    </form>
+
 </div>
 
-<script>
-    const aramaKutusu = document.getElementById('gameSearch');
-    const oyunKartlari = document.querySelectorAll('.game-card');
-
-    function oyunlariFiltrele() {
-        const aranan = aramaKutusu.value.toLowerCase().trim();
-
-        oyunKartlari.forEach(function (kart) {
-            const metin = kart.innerText.toLowerCase();
-            kart.style.display = metin.includes(aranan) ? '' : 'none';
-        });
-    }
-
-    aramaKutusu.addEventListener('input', oyunlariFiltrele);
-
-    document.getElementById('searchButton')
-        .addEventListener('click', oyunlariFiltrele);
-
-    let favoriler = JSON.parse(
-        localStorage.getItem('favoriler') || '[]'
-    );
-
-    const favoriButonlari = document.querySelectorAll('.favori-btn');
-
-    favoriButonlari.forEach(function (buton) {
-
-        const kart = buton.closest('.card-body');
-        const oyunAdi = kart.querySelector('h4').textContent.trim();
-
-        function butonuGuncelle() {
-            const favoride = favoriler.includes(oyunAdi);
-
-            buton.innerHTML = favoride
-                ? '♥ Favorilerde'
-                : '♡ Favorilere ekle';
-
-            buton.classList.toggle('btn-danger', favoride);
-            buton.classList.toggle('btn-outline-danger', !favoride);
-        }
-
-        butonuGuncelle();
-
-        buton.addEventListener('click', function () {
-
-            if (favoriler.includes(oyunAdi)) {
-                favoriler = favoriler.filter(oyun => oyun !== oyunAdi);
-            } else {
-                favoriler.push(oyunAdi);
-            }
-
-            localStorage.setItem('favoriler', JSON.stringify(favoriler));
-            butonuGuncelle();
-        });
-    });
-</script>
+<script src="~/js/games.js" asp-append-version="true"></script>
