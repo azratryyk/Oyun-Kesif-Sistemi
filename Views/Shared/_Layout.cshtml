@@ -1,5 +1,6 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,48 +28,64 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
 
                     <ul class="navbar-nav me-auto">
-
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Index">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
                                 Ana Sayfa
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Games">
+                            <a class="nav-link" asp-controller="Home" asp-action="Games">
                                 Oyunlar
                             </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Home" asp-action="Favorites">
-                                 Favoriler
+                                Favoriler
                             </a>
                         </li>
-
                     </ul>
 
-                    <div>
-                        <button id="themeToggle" class="btn btn-outline-light me-2">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+
+                        <button id="themeToggle" class="btn btn-outline-light">
                             🌙
                         </button>
-                        <a class="btn btn-outline-light me-2" href="#">
-                            Giriş Yap
-                        </a>
 
-                        <a class="btn btn-primary" href="#">
-                            Kayıt Ol
-                        </a>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <span class="text-white">
+                                Merhaba, @User.Identity.Name!
+                            </span>
+
+                            <form asp-controller="Account" asp-action="Logout"
+                                  method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-light">
+                                    Çıkış Yap
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-light"
+                               asp-controller="Account" asp-action="Login">
+                                Giriş Yap
+                            </a>
+
+                            <a class="btn btn-primary"
+                               asp-controller="Account" asp-action="Register">
+                                Kayıt Ol
+                            </a>
+                        }
+
                     </div>
-
                 </div>
             </div>
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
@@ -77,39 +94,41 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - NeOynasak - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - NeOynasak -
+            <a asp-controller="Home" asp-action="Privacy">Gizlilik</a>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     <script>
-            const themeToggle = document.getElementById("themeToggle");
+        const themeToggle = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem("theme") || "light";
 
-            const savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-bs-theme", savedTheme);
 
-            document.documentElement.setAttribute("data-bs-theme", savedTheme);
+        if (savedTheme === "dark") {
+            themeToggle.textContent = "☀️";
+        }
 
-            if (savedTheme === "dark") {
+        themeToggle.addEventListener("click", function() {
+            const currentTheme =
+                document.documentElement.getAttribute("data-bs-theme");
+
+            if (currentTheme === "dark") {
+                document.documentElement.setAttribute("data-bs-theme", "light");
+                localStorage.setItem("theme", "light");
+                themeToggle.textContent = "🌙";
+            } else {
+                document.documentElement.setAttribute("data-bs-theme", "dark");
+                localStorage.setItem("theme", "dark");
                 themeToggle.textContent = "☀️";
             }
-
-            themeToggle.addEventListener("click", function () {
-
-                const currentTheme = document.documentElement.getAttribute("data-bs-theme");
-
-                if (currentTheme === "dark") {
-                    document.documentElement.setAttribute("data-bs-theme", "light");
-                    localStorage.setItem("theme", "light");
-                    themeToggle.textContent = "🌙";
-                } else {
-                    document.documentElement.setAttribute("data-bs-theme", "dark");
-                    localStorage.setItem("theme", "dark");
-                    themeToggle.textContent = "☀️";
-                }
-
-            });
+        });
     </script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

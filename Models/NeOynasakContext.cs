@@ -9,15 +9,15 @@ namespace NeOynasak.Models
             : base(options)
         {
         }
+
         public DbSet<Game> Games { get; set; }
         public DbSet<GameImage> GameImages { get; set; }
         public DbSet<Genre> Genres { get; set; }
-
         public DbSet<Platform> Platforms { get; set; }
-
         public DbSet<GameGenre> GameGenres { get; set; }
-
         public DbSet<GamePlatform> GamePlatforms { get; set; }
+        public DbSet<User> Users { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -31,22 +31,27 @@ namespace NeOynasak.Models
                 .HasForeignKey(gi => gi.GameID);
 
             modelBuilder.Entity<GameGenre>()
-    .HasKey(gg => new { gg.GameID, gg.GenreID });
+                .HasKey(gg => new { gg.GameID, gg.GenreID });
 
             modelBuilder.Entity<GamePlatform>()
                 .HasKey(gp => new { gp.GameID, gp.PlatformID });
 
             modelBuilder.Entity<GameGenre>()
-    .HasOne<Game>()
-    .WithMany()
-    .HasForeignKey(gg => gg.GameID);
+                .HasOne<Game>()
+                .WithMany()
+                .HasForeignKey(gg => gg.GameID);
 
             modelBuilder.Entity<GamePlatform>()
                 .HasOne<Game>()
                 .WithMany()
                 .HasForeignKey(gp => gp.GameID);
+
+            modelBuilder.Entity<User>()
+                .HasKey(u => u.UserID);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
         }
     }
-
 }
-
