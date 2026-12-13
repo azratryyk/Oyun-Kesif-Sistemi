@@ -5,6 +5,8 @@ namespace NeOynasak.Models
     {
         public int GameID { get; set; }
 
+        public int? RawgId { get; set; }
+
         public string GameName { get; set; } = string.Empty;
 
         public string? Description { get; set; }
@@ -16,6 +18,9 @@ namespace NeOynasak.Models
         public string? Publisher { get; set; }
 
         public string? ImageURL { get; set; }
+
+        public decimal? Rating { get; set; }
+
         public ICollection<GameImage> GameImages { get; set; } = new List<GameImage>();
     }
 }

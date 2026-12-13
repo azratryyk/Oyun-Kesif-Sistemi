@@ -1,0 +1,48 @@
+﻿@model List<System.Text.Json.JsonElement>
+
+@{
+    ViewData["Title"] = "Oyunları Keşfet";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Oyunları Keşfet</h2>
+
+    <div class="row">
+        @foreach (var game in Model)
+        {
+            <div class="col-md-4 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+
+                    @if (game.TryGetProperty("background_image", out var image)
+                        && image.ValueKind == System.Text.Json.JsonValueKind.String)
+                    {
+                        <img src="@image.GetString()"
+                             class="card-img-top"
+                             style="height:180px; object-fit:cover;"
+                             alt="Oyun görseli">
+                    }
+
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            @game.GetProperty("name").GetString()
+                        </h5>
+
+                        @if (game.TryGetProperty("rating", out var rating))
+                        {
+                            <p class="card-text">
+                                ⭐ @rating
+                            </p>
+                        }
+
+                        @if (game.TryGetProperty("released", out var released))
+                        {
+                            <p class="text-muted">
+                                Çıkış tarihi: @released
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

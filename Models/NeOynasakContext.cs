@@ -66,6 +66,11 @@ namespace NeOynasak.Models
                 .HasOne(f => f.Game)
                 .WithMany()
                 .HasForeignKey(f => f.GameID);
+
+            modelBuilder.Entity<Game>()
+    .HasIndex(g => g.RawgId)
+    .IsUnique()
+    .HasFilter("[RawgId] IS NOT NULL");
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿
-@model NeOynasak.Models.Game
+﻿@model NeOynasak.Models.Game
 
 @{
     ViewData["Title"] = Model.GameName;
@@ -32,23 +31,37 @@
         </div>
 
         <div class="col-lg-5">
+
             <h1 class="display-5 fw-bold">@Model.GameName</h1>
 
             <hr />
 
+            @if (Model.Rating.HasValue)
+            {
+                <p class="fs-5">
+                    <strong>⭐ RAWG Puanı:</strong>
+                    @Model.Rating.Value.ToString("0.00") / 5
+                </p>
+            }
+
             <h4>Oyun Hakkında</h4>
-            <p class="text-body-secondary">
+
+            <p class="text-body-secondary" style="white-space: pre-line;">
                 @(Model.Description ?? "Bu oyun hakkında henüz açıklama bulunmuyor.")
             </p>
 
             @if (!string.IsNullOrEmpty(Model.Developer))
             {
-                <p><strong>Geliştirici:</strong> @Model.Developer</p>
+                <p>
+                    <strong>Geliştirici:</strong> @Model.Developer
+                </p>
             }
 
             @if (!string.IsNullOrEmpty(Model.Publisher))
             {
-                <p><strong>Yayıncı:</strong> @Model.Publisher</p>
+                <p>
+                    <strong>Yayıncı:</strong> @Model.Publisher
+                </p>
             }
 
             @if (Model.ReleaseDate.HasValue)
@@ -58,6 +71,7 @@
                     @Model.ReleaseDate.Value.ToString("dd.MM.yyyy")
                 </p>
             }
+
         </div>
 
     </div>

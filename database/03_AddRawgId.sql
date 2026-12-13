@@ -1,0 +1,11 @@
+USE NeOynasakDB;
+GO
+
+ALTER TABLE Games
+ADD RawgId INT NULL;
+GO
+
+CREATE UNIQUE INDEX IX_Games_RawgId
+ON Games(RawgId)
+WHERE RawgId IS NOT NULL;
+GO

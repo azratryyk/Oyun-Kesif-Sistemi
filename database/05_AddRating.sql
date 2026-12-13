@@ -1,0 +1,6 @@
+USE NeOynasakDB;
+GO
+
+ALTER TABLE Games
+ADD Rating DECIMAL(3,2) NULL;
+GO

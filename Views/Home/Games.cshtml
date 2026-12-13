@@ -112,37 +112,30 @@
 
                     <div class="card-body pt-0">
 
-                        <button type="button"
-                                class="btn @(favoride ? "btn-danger" : "btn-outline-danger") favori-btn mb-2"
-                                data-game-id="@game.GameID">
-                            @(favoride ? "♥ Favorilerde" : "♡ Favorilere ekle")
-                        </button>
-
-                        <p class="text-body-secondary">
-                            @(game.Description ?? "Bu oyun hakkında henüz açıklama bulunmuyor.")
-                        </p>
-
-                        @if (!string.IsNullOrEmpty(game.Developer))
+                        @if (game.Rating.HasValue)
                         {
-                            <span class="badge bg-secondary">
-                                @game.Developer
-                            </span>
-                        }
-
-                        @if (game.ReleaseDate.HasValue)
-                        {
-                            <p class="mt-2 text-body-secondary">
-                                Çıkış tarihi:
-                                @game.ReleaseDate.Value.ToString("dd.MM.yyyy")
+                            <p class="mb-3">
+                                ⭐ <strong>@game.Rating.Value.ToString("0.00")</strong>
+                                <span class="text-body-secondary">/ 5 RAWG</span>
                             </p>
                         }
 
-                        <a asp-controller="Home"
-                           asp-action="Details"
-                           asp-route-id="@game.GameID"
-                           class="btn btn-primary mt-2">
-                            Detayları Gör
-                        </a>
+                        <div class="d-flex flex-column gap-2">
+
+                            <button type="button"
+                                    class="btn @(favoride ? "btn-danger" : "btn-outline-danger") favori-btn w-100"
+                                    data-game-id="@game.GameID">
+                                @(favoride ? "♥ Favorilerde" : "♡ Favorilere ekle")
+                            </button>
+
+                            <a asp-controller="Home"
+                               asp-action="Details"
+                               asp-route-id="@game.GameID"
+                               class="btn btn-primary w-100">
+                                Oyunun Detaylarını Gör →
+                            </a>
+
+                        </div>
 
                     </div>
                 </div>
