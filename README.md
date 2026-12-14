@@ -1,90 +1,255 @@
 # 🎮 Ne Oynasak?
 
-**Ne Oynasak?**, kullanıcıların kendilerine uygun oyunları keşfetmesini ve oyunlar hakkında bilgi edinmesini sağlayan web tabanlı bir oyun keşif platformudur.
+**Ne Oynasak?**, kullanıcıların ilgi alanlarına ve tercihlerine uygun oyunları keşfetmesini sağlayan web tabanlı bir oyun keşif platformudur.
 
-Kullanıcılar oyunları tür ve platform gibi özelliklere göre inceleyebilecek, oyun detaylarını görüntüleyebilecek, favorilerine ekleyebilecek ve oyunlara puan verip yorum yapabilecektir.
+Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında detaylı bilgi edinme, favorilere ekleme ve kullanıcı yorumlarını görüntüleme imkânı sunar.
+
+## İçindekiler
+
+1. [Projenin Özellikleri](#-projenin-özellikleri)
+2. [Kullanılan Teknolojiler](#-kullanılan-teknolojiler)
+3. [Sistem Mimarisi](#-sistem-mimarisi)
+4. [Veritabanı](#-veritabanı)
+5. [Veri Kaynağı](#-veri-kaynağı)
+6. [Kurulum](#-kurulum)
+7. [Haftalık İlerleme](#-haftalık-ilerleme)
+8. [Test ve Kontroller](#-test-ve-kontroller)
+9. [Geliştirilmesi Planlanan Özellikler](#-geliştirilmesi-planlanan-özellikler)
+10. [Proje Durumu](#-proje-durumu)
 
 ## 🎯 Projenin Özellikleri
 
-- Oyunları keşfetme ve detaylarını görüntüleme
-- Oyun arama ve filtreleme
-- Tür ve platformlara göre listeleme
-- Favori oyunlar
-- Oyun durumunu belirleme
-- Oyunlara puan verme
-- Oyunlara yorum yapma
-- Kullanıcı hesabı ve profil
-- Karanlık / aydınlık tema
-- Kullanıcıya oyun önerme
-
-## 🗂️ Veritabanı
-
-Projede birden fazla ilişkili tablo kullanılacaktır.
-
-Temel tablolar:
-
-- Users
-- Games
-- Genres
-- Platforms
-- GameGenres
-- GamePlatforms
-- Favorites
-- Reviews
-- GameImages
-- Tags
-- UserGameStatus
-
-### Veritabanı Çalışmaları
-
-- [x] SQL Server üzerinde `NeOynasakDB` veritabanı oluşturuldu.
-- [x] Oyun, tür ve platform tabloları oluşturuldu.
-- [x] Oyun-tür ilişkisi için `GameGenres` tablosu oluşturuldu.
-- [x] Oyun-platform ilişkisi için `GamePlatforms` tablosu oluşturuldu.
-- [x] Kullanıcılar, favoriler ve yorumlar için tablolar oluşturuldu.
-- [x] Örnek oyun, tür ve platform verileri eklendi.
-- [x] Verileri listelemek ve ilişkileri incelemek için SQL sorguları denendi.
-
-## 📅 Haftalık İlerleme
-
-### Hafta 1-2
-- [x] Proje fikri ve tasarımı belirlendi.
-- [x] ASP.NET Core MVC projesi oluşturuldu.
-- [x] GitHub repository oluşturuldu.
-
-### Hafta 3
-- [x] Ana sayfa oluşturuldu.
-- [x] Oyunlar sayfası oluşturuldu.
-- [x] Navbar oluşturuldu.
-- [x] Bootstrap kullanılmaya başlandı.
-- [x] Karanlık / aydınlık tema eklendi.
-- [x] Oyun kartları geliştirildi.
-- [x] Gerçek oyun görselleri eklendi.
-- [x] Arama ve filtreleme arayüzü oluşturuldu.
-
-### Hafta 4
-- [x] Oyun arama ve filtreleme işlevleri üzerinde çalışıldı.
-- [x] Favoriler sayfası oluşturuldu.
-- [x] SQL Server veritabanı oluşturuldu.
-- [x] Veritabanı tabloları ve ilişkileri üzerinde çalışıldı.
-- [x] Örnek oyun verileri eklendi.
-- [x] SQL sorguları ile oyun, tür ve platform verileri listelendi.
-- [x] Veritabanı yapısı kontrol edildi.
-
-## 🚧 Proje Durumu
-
-**Geliştirme aşamasındadır.**
-
-Frontend altyapısı oluşturulmuş ve SQL Server veritabanı için temel tablolar hazırlanmıştır. Veritabanının web uygulamasına bağlanması, kullanıcı sistemi, kalıcı favoriler, yorumlar, puanlama ve oyun önerileri ilerleyen aşamalarda geliştirilecektir.
+- **Oyun listeleme:** Veritabanında bulunan oyunları görüntüleme.
+- **Oyun arama:** Oyun adına göre arama yapabilme.
+- **Filtreleme:** Oyunları tür ve platformlarına göre filtreleme.
+- **Oyun detayları:** Oyun açıklaması, geliştirici, yayıncı, çıkış tarihi ve puan bilgilerini görüntüleme.
+- **Oyun görselleri:** Oyunlara ait görselleri ve galeri alanını görüntüleme.
+- **Favoriler:** Kullanıcıların beğendikleri oyunları favorilerine ekleyebilmesi ve favori listesini görüntüleyebilmesi.
+- **Kullanıcı sistemi:** Kayıt ve giriş işlemleri.
+- **Yorum ve puanlama:** Kullanıcıların oyunlara 1-5 arasında puan vermesi ve yorum yazabilmesi.
 
 ## 🛠️ Kullanılan Teknolojiler
 
-- C#
-- ASP.NET Core MVC
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
+| Teknoloji | Kullanım Amacı |
+|---|---|
+| C# | Uygulama geliştirme dili |
+| ASP.NET Core MVC | Web uygulaması altyapısı |
+| Entity Framework Core | Veritabanı işlemleri |
+| Microsoft SQL Server | Verilerin saklanması |
+| HTML | Sayfa yapısı |
+| CSS | Arayüz tasarımı |
+| JavaScript | İstemci tarafı etkileşimler |
+| Bootstrap | Duyarlı arayüz tasarımı |
+| RAWG API | Oyun bilgilerini ve görsellerini alma |
+| Git & GitHub | Sürüm kontrolü ve proje takibi |
+
+## 🏗️ Sistem Mimarisi
+
+Proje, ASP.NET Core MVC mimarisi kullanılarak geliştirilmiştir.
+
+| Katman | Sorumluluk |
+|---|---|
+| Models | Oyun, kullanıcı, yorum ve diğer veri modelleri |
+| Views | Kullanıcı arayüzü ve sayfaların görüntülenmesi |
+| Controllers | Kullanıcı isteklerinin ve uygulama işlemlerinin yönetilmesi |
+| Data | Veritabanı bağlantısı ve Entity Framework Core işlemleri |
+| Services | RAWG API gibi dış servislerle iletişim |
+
+### Veri Akışı
+
+```text
+Kullanıcı
+   |
+   v
+ASP.NET Core MVC
+   |
+   v
+Controllers
+   |
+   +-----------> Services -----------> RAWG API
+   |
+   v
+Models / Entity Framework Core
+   |
+   v
+SQL Server (NeOynasakDB)
+   |
+   v
+Views
+   |
+   v
+Kullanıcıya Gösterilen Sonuç
+```
+
+## 🗂️ Veritabanı
+
+Projede Microsoft SQL Server kullanılarak ilişkisel bir veritabanı oluşturulmuştur.
+
+Veritabanı adı: `NeOynasakDB`
+
+### Temel Tablolar
+
+| Tablo | Açıklama |
+|---|---|
+| Users | Kullanıcı bilgileri |
+| Games | Oyun bilgileri |
+| Genres | Oyun türleri |
+| Platforms | Oyun platformları |
+| GameGenres | Oyun ve tür ilişkileri |
+| GamePlatforms | Oyun ve platform ilişkileri |
+| Favorites | Kullanıcı favorileri |
+| Reviews | Kullanıcı yorumları ve puanları |
+| GameImages | Oyun görselleri |
+| Tags | Oyun etiketleri |
+| GameTags | Oyun ve etiket ilişkileri |
+| UserGameStatus | Kullanıcıların oyun durumları |
+
+## 🌐 Veri Kaynağı
+
+### RAWG API
+
+Projede oyun bilgilerini elde etmek için RAWG API kullanılmaktadır.
+
+API üzerinden alınan veriler:
+
+- Oyun adı
+- Oyun açıklaması
+- Çıkış tarihi
+- Geliştirici ve yayıncı bilgileri
+- Oyun puanı
+- Oyun türleri
+- Desteklenen platformlar
+- Oyun görselleri
+
+Alınan oyun verileri SQL Server veritabanına aktarılmakta ve web arayüzünde görüntülenmektedir.
+
+API anahtarı uygulama yapılandırması üzerinden kullanılmaktadır. Güvenlik amacıyla API anahtarı kaynak kodunda veya GitHub deposunda paylaşılmamalıdır.
+
+## ⚙️ Kurulum
+
+### Gereksinimler
+
+- .NET 10 SDK
 - Microsoft SQL Server
-- Git ve GitHub
+- SQL Server Management Studio (SSMS)
+- Visual Studio
+- Git
+
+### 1. Repoyu Klonlama
+
+```bash
+git clone https://github.com/azratryyk/Oyun-Kesif-Sistemi.git
+```
+
+### 2. Proje Klasörüne Girme
+
+```bash
+cd Oyun-Kesif-Sistemi
+```
+
+### 3. Veritabanı Yapılandırması
+
+SQL Server üzerinde `NeOynasakDB` veritabanı oluşturulmalı ve uygulamanın bağlantı ayarları yapılandırılmalıdır.
+
+### 4. RAWG API Yapılandırması
+
+RAWG API anahtarı uygulamanın yapılandırma dosyasında `RAWG:ApiKey` ayarı üzerinden tanımlanmalıdır.
+
+API anahtarı herkese açık depoya eklenmemelidir.
+
+### 5. Projeyi Çalıştırma
+
+Visual Studio üzerinden proje açılarak çalıştırılabilir.
+
+## 📅 Haftalık İlerleme
+
+### Hafta 1-2: Proje Planlama ve Kurulum
+
+- [x] Proje fikri ve amacı belirlendi.
+- [x] Kullanılacak teknolojiler seçildi.
+- [x] ASP.NET Core MVC projesi oluşturuldu.
+- [x] GitHub repository oluşturuldu.
+- [x] Temel proje klasör yapısı hazırlandı.
+
+### Hafta 3: Arayüz Geliştirme
+
+- [x] Ana sayfa tasarlandı.
+- [x] Navbar ve sayfa yönlendirmeleri oluşturuldu.
+- [x] Oyunlar sayfası geliştirildi.
+- [x] Bootstrap ile arayüz düzenlemeleri yapıldı.
+- [x] Karanlık ve aydınlık tema üzerinde çalışıldı.
+- [x] Oyun kartları ve görselleri eklendi.
+
+### Hafta 4: Veritabanı Tasarımı
+
+- [x] SQL Server üzerinde `NeOynasakDB` oluşturuldu.
+- [x] Kullanıcı, oyun, tür ve platform tabloları hazırlandı.
+- [x] Oyun-tür ve oyun-platform ilişkileri oluşturuldu.
+- [x] Favori ve yorum tabloları hazırlandı.
+- [x] Veritabanı ilişkileri SQL sorgularıyla kontrol edildi.
+
+### Hafta 5: Veritabanı Bağlantısı ve Oyun İşlemleri
+
+- [x] Entity Framework Core yapılandırıldı.
+- [x] ASP.NET Core MVC projesi SQL Server veritabanına bağlandı.
+- [x] Oyunların veritabanından listelenmesi sağlandı.
+- [x] Oyun arama ve filtreleme işlemleri geliştirildi.
+- [x] Oyun detay sayfası oluşturuldu.
+
+### Hafta 6: RAWG API Entegrasyonu
+
+- [x] RAWG API araştırıldı ve projeye entegre edildi.
+- [x] API üzerinden oyun verileri alındı.
+- [x] Oyun verileri SQL Server veritabanına aktarıldı.
+- [x] Oyun görselleri, türleri ve platformları kaydedildi.
+- [x] Oyun puanları veritabanına eklendi.
+
+### Hafta 7: Oyun Detaylarının Geliştirilmesi
+
+- [x] Oyun açıklamaları RAWG API üzerinden alındı.
+- [x] Geliştirici ve yayıncı bilgileri eklendi.
+- [x] Çıkış tarihi ve RAWG puanı detay sayfasında gösterildi.
+- [x] Oyun türleri ve platformları detay sayfasına eklendi.
+- [x] Oyun görselleri için galeri alanı oluşturuldu.
+
+### Hafta 8: Kullanıcı ve Favori İşlemleri
+
+- [x] Kullanıcı kayıt ve giriş altyapısı üzerinde çalışıldı.
+- [x] Kullanıcıların oyunları favorilerine eklemesi sağlandı.
+- [x] Favoriler sayfası geliştirildi.
+- [x] Favori işlemleri veritabanı ile ilişkilendirildi.
+
+### Hafta 9: Yorum ve Puanlama Sistemi
+
+- [x] Oyun detay sayfasına yorum alanı eklendi.
+- [x] Kullanıcıların oyunlara 1-5 arasında puan vermesi sağlandı.
+- [x] Yorumların veritabanına kaydedilmesi sağlandı.
+- [x] Yorumlar oyun detay sayfasında listelendi.
+- [x] Yorum ve puanlama sistemi test edildi.
+
+## 🧪 Test ve Kontroller
+
+- [x] Oyunların veritabanından listelenmesi kontrol edildi.
+- [x] Oyun detay sayfaları test edildi.
+- [x] RAWG API üzerinden veri aktarımı kontrol edildi.
+- [x] Oyun türü ve platform bilgilerinin görüntülenmesi test edildi.
+- [x] Oyun görsellerinin görüntülenmesi kontrol edildi.
+- [x] Favori işlemleri test edildi.
+- [x] Yorum ve puanlama işlemleri test edildi.
+
+## 🚧 Geliştirilmesi Planlanan Özellikler
+
+- Kullanıcı profili sayfasının geliştirilmesi.
+- Kullanıcıların oyun durumlarını belirleyebilmesi.
+- Kullanıcı tercihlerine göre oyun öneri sistemi.
+- Etiketlere göre oyun keşfetme.
+- Arayüz ve kullanıcı deneyiminin iyileştirilmesi.
+
+## 📌 Proje Durumu
+
+Ne Oynasak? projesi geliştirme aşamasındadır.
+
+Projenin temel web arayüzü, SQL Server veritabanı bağlantısı, RAWG API entegrasyonu, oyun listeleme ve detay sayfaları, favori sistemi ve kullanıcı yorum/puanlama özellikleri geliştirilmiştir.
+
+Geliştirme sürecinde yeni özelliklerin eklenmesi, mevcut sistemlerin iyileştirilmesi ve test çalışmalarının sürdürülmesi hedeflenmektedir.
 
