@@ -105,6 +105,53 @@
                 </p>
             }
 
+            <hr />
+
+            <div class="card border-0 shadow-sm p-4 mt-4">
+                <h4 class="mb-3">🎮 Oyun Durumum</h4>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="UserGameStatus"
+                          asp-action="SetStatus"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="gameId"
+                               value="@Model.GameID" />
+
+                        <label class="form-label">
+                            Bu oyunun durumu nedir?
+                        </label>
+
+                        <select name="status"
+                                class="form-select mb-3"
+                                required>
+
+                            <option value="">Durum seç</option>
+                            <option value="Oynanıyor">Oynanıyor</option>
+                            <option value="Oynanacak">Oynanacak</option>
+                            <option value="Tamamlandı">Tamamlandı</option>
+                            <option value="Bırakıldı">Bırakıldı</option>
+
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">
+                            Durumumu Kaydet
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <p class="text-body-secondary mb-0">
+                        Oyun durumunu kaydetmek için giriş yapmalısın.
+                    </p>
+                }
+            </div>
+
         </div>
 
     </div>

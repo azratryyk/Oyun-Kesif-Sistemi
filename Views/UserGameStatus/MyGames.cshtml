@@ -1,0 +1,134 @@
+﻿@model List<NeOynasak.Models.UserGameStatus>
+
+@{
+    ViewData["Title"] = "Oyunlarım";
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h1 class="fw-bold"> Oyunlarım</h1>
+            <p class="text-body-secondary">
+                Oynadığın ve oynamak istediğin oyunları burada takip edebilirsin.
+            </p>
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Games"
+           class="btn btn-outline-primary">
+            Oyunları Keşfet
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 border-0 shadow-sm">
+
+                        @if (item.Game.GameImages.Any())
+                        {
+                            <img src="@item.Game.GameImages.First().ImageURL"
+                                 class="card-img-top"
+                                 alt="@item.Game.GameName"
+                                 style="height:220px; object-fit:cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                 style="height:220px;">
+                                Görsel bulunamadı
+                            </div>
+                        }
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                @item.Game.GameName
+                            </h5>
+
+                            <div class="mb-2">
+                                @switch (item.Status)
+                                {
+                                    case "Oynadım":
+                                    case "Tamamlandı":
+                                        <span class="badge bg-success fs-6">
+                                            ✓ Tamamlandı
+                                        </span>
+                                        break;
+
+                                    case "Oynuyorum":
+                                    case "Oynanıyor":
+                                        <span class="badge bg-primary fs-6">
+                                            ▶ Oynuyorum
+                                        </span>
+                                        break;
+
+                                    case "Oynamak İstiyorum":
+                                    case "Oynanacak":
+                                        <span class="badge bg-warning text-dark fs-6">
+                                            ♡ Oynamak İstiyorum
+                                        </span>
+                                        break;
+
+                                    case "Bırakıldı":
+                                        <span class="badge bg-danger fs-6">
+                                            ✕ Bıraktım
+                                        </span>
+                                        break;
+
+                                    default:
+                                        <span class="badge bg-secondary fs-6">
+                                            @item.Status
+                                        </span>
+                                        break;
+                                }
+                            </div>
+
+                            <p class="text-body-secondary small mt-2 mb-3">
+                                Son güncelleme:
+                                @(item.UpdatedAt?.ToString("dd.MM.yyyy HH:mm") ?? "Belirtilmemiş")
+                            </p>
+
+                            <div class="mt-auto">
+                                <a asp-controller="Home"
+                                   asp-action="Details"
+                                   asp-route-id="@item.GameID"
+                                   class="btn btn-outline-primary w-100">
+                                    Oyun Detayları
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+
+            <h3>Henüz oyun listene oyun eklemedin.</h3>
+
+            <p class="text-body-secondary">
+                Oyun detaylarına girerek oyun durumunu seçebilirsin.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Games"
+               class="btn btn-primary mt-3">
+                Oyunları Keşfet
+            </a>
+
+        </div>
+    }
+
+</div>

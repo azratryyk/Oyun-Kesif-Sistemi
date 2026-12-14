@@ -5,17 +5,57 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - NeOynasak</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/NeOynasak.styles.css" asp-append-version="true" />
+
+    <style>
+        .theme-navbar {
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        html[data-bs-theme="light"] .theme-navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        html[data-bs-theme="dark"] .theme-navbar {
+            background-color: #171b26;
+            border-bottom: 1px solid #343a40;
+        }
+
+        html[data-bs-theme="light"] .theme-navbar .navbar-brand,
+        html[data-bs-theme="light"] .theme-navbar .nav-link,
+        html[data-bs-theme="light"] .theme-nav-text {
+            color: #212529 !important;
+        }
+
+        html[data-bs-theme="dark"] .theme-navbar .navbar-brand,
+        html[data-bs-theme="dark"] .theme-navbar .nav-link,
+        html[data-bs-theme="dark"] .theme-nav-text {
+            color: #f8f9fa !important;
+        }
+
+        .theme-navbar .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        .theme-navbar .navbar-toggler {
+            border-color: var(--bs-secondary-color);
+        }
+    </style>
 </head>
+
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg theme-navbar">
             <div class="container">
 
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home" asp-action="Index">
                     🎮 Ne Oynasak?
                 </a>
 
@@ -28,54 +68,79 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
 
                     <ul class="navbar-nav me-auto">
+
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            <a class="nav-link"
+                               asp-controller="Home" asp-action="Index">
                                 Ana Sayfa
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Games">
+                            <a class="nav-link"
+                               asp-controller="Home" asp-action="Games">
                                 Oyunlar
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Favorites">
+                            <a class="nav-link"
+                               asp-controller="Home" asp-action="Favorites">
                                 Favoriler
                             </a>
                         </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="UserGameStatus"
+                                   asp-action="MyGames">
+                                     Oyunlarım
+                                </a>
+                            </li>
+                        }
+
                     </ul>
 
                     <div class="d-flex align-items-center flex-wrap gap-2">
 
-                        <button id="themeToggle" class="btn btn-outline-light">
+                        <button id="themeToggle"
+                                type="button"
+                                class="btn btn-outline-secondary">
                             🌙
                         </button>
 
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
-                            <span class="text-white">
+                            <span class="theme-nav-text">
                                 Merhaba, @User.Identity.Name!
                             </span>
 
-                            <form asp-controller="Account" asp-action="Logout"
-                                  method="post" class="m-0">
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="m-0">
+
                                 @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-outline-light">
+
+                                <button type="submit"
+                                        class="btn btn-outline-secondary">
                                     Çıkış Yap
                                 </button>
                             </form>
                         }
                         else
                         {
-                            <a class="btn btn-outline-light"
-                               asp-controller="Account" asp-action="Login">
+                            <a class="btn btn-warning fw-semibold"
+                               asp-controller="Account"
+                               asp-action="Login">
                                 Giriş Yap
                             </a>
 
                             <a class="btn btn-primary"
-                               asp-controller="Account" asp-action="Register">
+                               asp-controller="Account"
+                               asp-action="Register">
                                 Kayıt Ol
                             </a>
                         }
@@ -105,30 +170,31 @@
 
     <script>
         const themeToggle = document.getElementById("themeToggle");
+
         const savedTheme = localStorage.getItem("theme") || "light";
 
         document.documentElement.setAttribute("data-bs-theme", savedTheme);
 
-        if (savedTheme === "dark") {
-            themeToggle.textContent = "☀️";
+        function updateThemeButton(theme) {
+            themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
         }
 
-        themeToggle.addEventListener("click", function() {
+        updateThemeButton(savedTheme);
+
+        themeToggle.addEventListener("click", function () {
             const currentTheme =
                 document.documentElement.getAttribute("data-bs-theme");
 
-            if (currentTheme === "dark") {
-                document.documentElement.setAttribute("data-bs-theme", "light");
-                localStorage.setItem("theme", "light");
-                themeToggle.textContent = "🌙";
-            } else {
-                document.documentElement.setAttribute("data-bs-theme", "dark");
-                localStorage.setItem("theme", "dark");
-                themeToggle.textContent = "☀️";
-            }
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+            document.documentElement.setAttribute("data-bs-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+
+            updateThemeButton(newTheme);
         });
     </script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

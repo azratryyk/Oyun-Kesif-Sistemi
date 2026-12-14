@@ -2,7 +2,7 @@
 
 **Ne Oynasak?**, kullanıcıların ilgi alanlarına ve tercihlerine uygun oyunları keşfetmesini sağlayan web tabanlı bir oyun keşif platformudur.
 
-Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında detaylı bilgi edinme, favorilere ekleme ve kullanıcı yorumlarını görüntüleme imkânı sunar.
+Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında detaylı bilgi edinme, favorilere ekleme, kullanıcı yorumlarını görüntüleme ve oyun durumlarını takip etme imkânı sunar.
 
 ## İçindekiler
 
@@ -27,6 +27,9 @@ Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında 
 - **Favoriler:** Kullanıcıların beğendikleri oyunları favorilerine ekleyebilmesi ve favori listesini görüntüleyebilmesi.
 - **Kullanıcı sistemi:** Kayıt ve giriş işlemleri.
 - **Yorum ve puanlama:** Kullanıcıların oyunlara 1-5 arasında puan vermesi ve yorum yazabilmesi.
+- **Oyun durumu takibi:** Kullanıcıların oyunları "Oynadım", "Oynuyorum" veya "Oynamak İstiyorum" olarak işaretleyebilmesi.
+- **Oyunlarım sayfası:** Kullanıcıların kendi oyun listelerini görüntüleyebilmesi.
+- **Tema desteği:** Aydınlık ve karanlık tema arasında geçiş yapabilme.
 
 ## 🛠️ Kullanılan Teknolojiler
 
@@ -227,6 +230,20 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Yorumlar oyun detay sayfasında listelendi.
 - [x] Yorum ve puanlama sistemi test edildi.
 
+### Hafta 10: Kullanıcı Oyun Durumu ve Oyunlarım Sayfası
+
+- [x] Kullanıcıların oyun durumlarını belirleyebilmesi sağlandı.
+- [x] "Oynadım", "Oynuyorum" ve "Oynamak İstiyorum" durumları eklendi.
+- [x] Kullanıcı oyun durumları için `UserGameStatus` modeli oluşturuldu.
+- [x] Oyun durumları SQL Server veritabanına kaydedildi.
+- [x] Entity Framework Core üzerinde kullanıcı ve oyun ilişkileri yapılandırıldı.
+- [x] Oyun detay sayfasına oyun durumu seçme alanı eklendi.
+- [x] Kullanıcıların oyunlarını görüntüleyebileceği "Oyunlarım" sayfası oluşturuldu.
+- [x] Oyunlarım sayfasında oyun görselleri, isimleri ve güncelleme tarihleri gösterildi.
+- [x] Navbar'a giriş yapan kullanıcılar için "Oyunlarım" bağlantısı eklendi.
+- [x] Aydınlık ve karanlık tema görünümü üzerinde düzenlemeler yapıldı.
+- [x] Oyun durumu kaydetme ve listeleme işlemleri test edildi.
+
 ## 🧪 Test ve Kontroller
 
 - [x] Oyunların veritabanından listelenmesi kontrol edildi.
@@ -236,11 +253,13 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Oyun görsellerinin görüntülenmesi kontrol edildi.
 - [x] Favori işlemleri test edildi.
 - [x] Yorum ve puanlama işlemleri test edildi.
+- [x] Kullanıcıların oyun durumlarını kaydetmesi test edildi.
+- [x] Oyunlarım sayfasında kayıtlı oyunların listelenmesi kontrol edildi.
+- [x] Aydınlık ve karanlık tema geçişi kontrol edildi.
 
 ## 🚧 Geliştirilmesi Planlanan Özellikler
 
 - Kullanıcı profili sayfasının geliştirilmesi.
-- Kullanıcıların oyun durumlarını belirleyebilmesi.
 - Kullanıcı tercihlerine göre oyun öneri sistemi.
 - Etiketlere göre oyun keşfetme.
 - Arayüz ve kullanıcı deneyiminin iyileştirilmesi.
@@ -249,7 +268,8 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 
 Ne Oynasak? projesi geliştirme aşamasındadır.
 
-Projenin temel web arayüzü, SQL Server veritabanı bağlantısı, RAWG API entegrasyonu, oyun listeleme ve detay sayfaları, favori sistemi ve kullanıcı yorum/puanlama özellikleri geliştirilmiştir.
+Projenin temel web arayüzü, SQL Server veritabanı bağlantısı, RAWG API entegrasyonu, oyun listeleme ve detay sayfaları, favori sistemi, kullanıcı yorum ve puanlama sistemi ile kullanıcı oyun durumu takibi geliştirilmiştir.
+
+Kullanıcılar oyunları durumlarına göre listelerine ekleyebilmekte ve "Oyunlarım" sayfası üzerinden kayıtlı oyunlarını görüntüleyebilmektedir.
 
 Geliştirme sürecinde yeni özelliklerin eklenmesi, mevcut sistemlerin iyileştirilmesi ve test çalışmalarının sürdürülmesi hedeflenmektedir.
-

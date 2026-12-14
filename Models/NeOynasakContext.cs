@@ -19,6 +19,7 @@ namespace NeOynasak.Models
         public DbSet<User> Users { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
         public DbSet<Review> Reviews { get; set; }
+        public DbSet<UserGameStatus> UserGameStatuses { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -85,7 +86,23 @@ namespace NeOynasak.Models
                 .HasIndex(g => g.RawgId)
                 .IsUnique()
                 .HasFilter("[RawgId] IS NOT NULL");
+
+            // Kullanıcı oyun durumları
+            modelBuilder.Entity<UserGameStatus>()
+                .ToTable("UserGameStatus");
+
+            modelBuilder.Entity<UserGameStatus>()
+                .HasKey(s => new { s.UserID, s.GameID });
+
+            modelBuilder.Entity<UserGameStatus>()
+                .HasOne(s => s.User)
+                .WithMany(u => u.GameStatuses)
+                .HasForeignKey(s => s.UserID);
+
+            modelBuilder.Entity<UserGameStatus>()
+                .HasOne(s => s.Game)
+                .WithMany()
+                .HasForeignKey(s => s.GameID);
         }
     }
 }
-
