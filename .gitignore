@@ -2,3 +2,9 @@ bin/
 obj/
 .vs/
 *.user
+
+# Development settings
+appsettings.Development.json
+
+# User secrets
+secrets.json
