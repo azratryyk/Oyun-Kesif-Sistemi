@@ -73,6 +73,29 @@ namespace NeOynasak.Controllers
             if (game == null)
                 return NotFound();
 
+            ViewBag.GameGenres = await _context.GameGenres
+                .Where(gg => gg.GameID == id)
+                .Join(
+                    _context.Genres,
+                    gg => gg.GenreID,
+                    g => g.GenreID,
+                    (gg, g) => g.GenreName)
+                .ToListAsync();
+
+            ViewBag.GamePlatforms = await _context.GamePlatforms
+                .Where(gp => gp.GameID == id)
+                .Join(
+                    _context.Platforms,
+                    gp => gp.PlatformID,
+                    p => p.PlatformID,
+                    (gp, p) => p.PlatformName)
+                .ToListAsync();
+
+            ViewBag.Reviews = await _context.Reviews
+                .Where(r => r.GameID == id)
+                .OrderByDescending(r => r.CreatedAt)
+                .ToListAsync();
+
             return View(game);
         }
 

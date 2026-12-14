@@ -2,6 +2,11 @@
 
 @{
     ViewData["Title"] = Model.GameName;
+
+    var genres = ViewBag.GameGenres as List<string> ?? new List<string>();
+    var platforms = ViewBag.GamePlatforms as List<string> ?? new List<string>();
+    var reviews = ViewBag.Reviews as List<NeOynasak.Models.Review>
+                  ?? new List<NeOynasak.Models.Review>();
 }
 
 <div class="container py-5">
@@ -43,6 +48,34 @@
                     @Model.Rating.Value.ToString("0.00") / 5
                 </p>
             }
+
+            @if (genres.Any())
+            {
+                <div class="mb-3">
+                    <strong>Oyun Türü:</strong>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        @foreach (var genre in genres)
+                        {
+                            <span class="badge bg-primary">@genre</span>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (platforms.Any())
+            {
+                <div class="mb-3">
+                    <strong>Platformlar:</strong>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        @foreach (var platform in platforms)
+                        {
+                            <span class="badge bg-secondary">@platform</span>
+                        }
+                    </div>
+                </div>
+            }
+
+            <hr />
 
             <h4>Oyun Hakkında</h4>
 
@@ -92,5 +125,94 @@
             }
         </div>
     }
+
+    <hr class="my-5" />
+
+    <div class="mt-4">
+
+        <h3 class="mb-4">💬 Kullanıcı Yorumları</h3>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="card border-0 shadow-sm p-4 mb-4">
+
+                <h5>Bu oyunu değerlendir</h5>
+
+                <form asp-controller="Reviews"
+                      asp-action="Add"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="gameId"
+                           value="@Model.GameID" />
+
+                    <label class="form-label mt-3">Puanın</label>
+
+                    <select name="rating" class="form-select mb-3" required>
+                        <option value="">Puan seç</option>
+                        <option value="5">⭐⭐⭐⭐⭐ - 5</option>
+                        <option value="4">⭐⭐⭐⭐ - 4</option>
+                        <option value="3">⭐⭐⭐ - 3</option>
+                        <option value="2">⭐⭐ - 2</option>
+                        <option value="1">⭐ - 1</option>
+                    </select>
+
+                    <label class="form-label">Yorumun</label>
+
+                    <textarea name="comment"
+                              class="form-control mb-3"
+                              rows="4"
+                              maxlength="1000"
+                              placeholder="Bu oyun hakkında ne düşünüyorsun?"></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Yorumu Gönder
+                    </button>
+
+                </form>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Yorum yapmak için giriş yapmalısın.
+            </div>
+        }
+
+        @if (reviews.Any())
+        {
+            @foreach (var review in reviews)
+            {
+                <div class="card border-0 shadow-sm p-3 mb-3">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <strong>⭐ @review.Rating / 5</strong>
+
+                        <small class="text-body-secondary">
+                            @(review.CreatedAt?.ToString("dd.MM.yyyy HH:mm") ?? "")
+                        </small>
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(review.Comment))
+                    {
+                        <p class="mt-2 mb-0">@review.Comment</p>
+                    }
+
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-body-secondary">
+                Henüz yorum yapılmamış. İlk yorumu sen yap!
+            </p>
+        }
+
+    </div>
 
 </div>

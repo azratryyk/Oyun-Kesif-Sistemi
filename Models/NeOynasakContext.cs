@@ -18,6 +18,7 @@ namespace NeOynasak.Models
         public DbSet<GamePlatform> GamePlatforms { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
+        public DbSet<Review> Reviews { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -67,10 +68,23 @@ namespace NeOynasak.Models
                 .WithMany()
                 .HasForeignKey(f => f.GameID);
 
+            modelBuilder.Entity<Review>()
+                .HasKey(r => r.ReviewID);
+
+            modelBuilder.Entity<Review>()
+                .HasOne(r => r.User)
+                .WithMany()
+                .HasForeignKey(r => r.UserID);
+
+            modelBuilder.Entity<Review>()
+                .HasOne(r => r.Game)
+                .WithMany()
+                .HasForeignKey(r => r.GameID);
+
             modelBuilder.Entity<Game>()
-    .HasIndex(g => g.RawgId)
-    .IsUnique()
-    .HasFilter("[RawgId] IS NOT NULL");
+                .HasIndex(g => g.RawgId)
+                .IsUnique()
+                .HasFilter("[RawgId] IS NOT NULL");
         }
     }
 }
