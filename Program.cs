@@ -1,10 +1,10 @@
-
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using NeOynasak.Models;
 using NeOynasak.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddHttpClient<RawgService>();
 
 builder.Services.AddDbContext<NeOynasakContext>(options =>
@@ -33,6 +33,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Kullanıcıların yüklediği profil fotoğraflarını da sunar.
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthentication();

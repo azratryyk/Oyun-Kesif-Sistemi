@@ -1,0 +1,229 @@
+﻿@model NeOynasak.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = Model.User.Username + " Profili";
+}
+
+<div class="container py-5">
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4 p-md-5">
+
+            <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+
+                @if (!string.IsNullOrEmpty(Model.User.ProfileImagePath))
+                {
+                    <img src="@Model.User.ProfileImagePath"
+                         alt="@Model.User.Username"
+                         class="rounded-circle shadow"
+                         style="width:150px;height:150px;object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow"
+                         style="width:150px;height:150px;background:linear-gradient(135deg,#6550ff,#8748ff);font-size:3.5rem;">
+                        @(Model.User.Username.Substring(0, 1).ToUpper())
+                    </div>
+                }
+
+                <div class="text-center text-md-start flex-grow-1">
+
+                    <h1 class="fw-bold mb-2">
+                        @Model.User.Username
+                    </h1>
+
+                    <p class="text-body-secondary mb-2">
+                        @(string.IsNullOrWhiteSpace(Model.User.Bio)
+                            ? "Henüz bir biyografi eklenmemiş."
+                            : Model.User.Bio)
+                    </p>
+
+                    <small class="text-body-secondary">
+                        🎮 Katılma tarihi:
+                        @(Model.User.CreatedAt?.ToString("dd.MM.yyyy") ?? "Bilinmiyor")
+                    </small>
+
+                </div>
+
+                @if (Model.IsOwner)
+                {
+                    <a asp-controller="Profile"
+                       asp-action="Edit"
+                       class="btn btn-primary">
+                        ✏️ Profili Düzenle
+                    </a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-3">📊 Oyun İstatistikleri</h3>
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-6 col-lg-3">
+            <div class="card h-100 text-center p-3">
+                <h2 class="fw-bold text-success">
+                    @Model.CompletedCount
+                </h2>
+                <span class="text-body-secondary">Tamamlanan</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card h-100 text-center p-3">
+                <h2 class="fw-bold text-primary">
+                    @Model.PlayingCount
+                </h2>
+                <span class="text-body-secondary">Oynanan</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card h-100 text-center p-3">
+                <h2 class="fw-bold text-warning">
+                    @Model.WantToPlayCount
+                </h2>
+                <span class="text-body-secondary">Oynanacak</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card h-100 text-center p-3">
+                <h2 class="fw-bold">
+                    @Model.GameStatuses.Count
+                </h2>
+                <span class="text-body-secondary">Toplam Oyun</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">🎮 Oyun Listesi</h3>
+
+        <span class="text-body-secondary">
+            @Model.GameStatuses.Count oyun
+        </span>
+    </div>
+
+    @if (Model.GameStatuses.Any())
+    {
+        <div class="row g-4 mb-5">
+
+            @foreach (var item in Model.GameStatuses.Take(12))
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100">
+
+                        @if (item.Game.GameImages.Any())
+                        {
+                            <img src="@item.Game.GameImages.First().ImageURL"
+                                 alt="@item.Game.GameName"
+                                 style="height:190px;width:100%;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                 style="height:190px;">
+                                Görsel bulunamadı
+                            </div>
+                        }
+
+                        <div class="card-body">
+
+                            <h5 class="fw-bold">
+                                @item.Game.GameName
+                            </h5>
+
+                            @switch (item.Status)
+                            {
+                                case "Tamamlandı":
+                                    <span class="badge bg-success">✓ Tamamlandı</span>
+                                    break;
+
+                                case "Oynanıyor":
+                                    <span class="badge bg-primary">▶ Oynuyor</span>
+                                    break;
+
+                                case "Oynanacak":
+                                    <span class="badge bg-warning text-dark">♡ Oynanacak</span>
+                                    break;
+
+                                case "Bırakıldı":
+                                    <span class="badge bg-danger">✕ Bırakıldı</span>
+                                    break;
+
+                                default:
+                                    <span class="badge bg-secondary">@item.Status</span>
+                                    break;
+                            }
+
+                            <div class="mt-3">
+                                <a asp-controller="Home"
+                                   asp-action="Details"
+                                   asp-route-id="@item.GameID"
+                                   class="btn btn-outline-primary btn-sm">
+                                    Oyunu İncele
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-secondary mb-5">
+            Bu kullanıcı henüz oyun listesine oyun eklememiş.
+        </div>
+    }
+
+    <h3 class="fw-bold mb-3">💬 Son Yorumları</h3>
+
+    @if (Model.Reviews.Any())
+    {
+        @foreach (var review in Model.Reviews)
+        {
+            <div class="card p-3 mb-3">
+
+                <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                    <a asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-id="@review.GameID"
+                       class="fw-bold text-decoration-none">
+                        @review.Game.GameName
+                    </a>
+
+                    <span>⭐ @review.Rating / 5</span>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(review.Comment))
+                {
+                    <p class="mt-2 mb-1">@review.Comment</p>
+                }
+
+                <small class="text-body-secondary">
+                    @(review.CreatedAt?.ToString("dd.MM.yyyy HH:mm") ?? "")
+                </small>
+
+            </div>
+        }
+    }
+    else
+    {
+        <p class="text-body-secondary">
+            Henüz yorum yapılmamış.
+        </p>
+    }
+
+</div>

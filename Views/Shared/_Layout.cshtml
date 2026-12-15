@@ -10,7 +10,6 @@
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/NeOynasak.styles.css" asp-append-version="true" />
 
     <style>
         .theme-navbar {
@@ -55,11 +54,13 @@
             <div class="container">
 
                 <a class="navbar-brand fw-bold"
-                   asp-controller="Home" asp-action="Index">
+                   asp-controller="Home"
+                   asp-action="Index">
                     🎮 Ne Oynasak?
                 </a>
 
-                <button class="navbar-toggler" type="button"
+                <button class="navbar-toggler"
+                        type="button"
                         data-bs-toggle="collapse"
                         data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
@@ -71,32 +72,44 @@
 
                         <li class="nav-item">
                             <a class="nav-link"
-                               asp-controller="Home" asp-action="Index">
+                               asp-controller="Home"
+                               asp-action="Index">
                                 Ana Sayfa
                             </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
-                               asp-controller="Home" asp-action="Games">
+                               asp-controller="Home"
+                               asp-action="Games">
                                 Oyunlar
                             </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
-                               asp-controller="Home" asp-action="Favorites">
+                               asp-controller="Home"
+                               asp-action="Favorites">
                                 Favoriler
                             </a>
                         </li>
 
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
                                 <a class="nav-link"
                                    asp-controller="UserGameStatus"
                                    asp-action="MyGames">
-                                     Oyunlarım
+                                    Oyunlarım
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Profile"
+                                   asp-action="Index"
+                                   asp-route-username="@User.Identity.Name">
+                                    Profilim
                                 </a>
                             </li>
                         }
@@ -111,7 +124,7 @@
                             🌙
                         </button>
 
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        @if (User.Identity?.IsAuthenticated == true)
                         {
                             <span class="theme-nav-text">
                                 Merhaba, @User.Identity.Name!
@@ -171,27 +184,45 @@
     <script>
         const themeToggle = document.getElementById("themeToggle");
 
-        const savedTheme = localStorage.getItem("theme") || "light";
+        if (themeToggle !== null) {
 
-        document.documentElement.setAttribute("data-bs-theme", savedTheme);
+            const savedTheme = localStorage.getItem("theme") || "light";
 
-        function updateThemeButton(theme) {
-            themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+            document.documentElement.setAttribute(
+                "data-bs-theme",
+                savedTheme
+            );
+
+            function updateThemeButton() {
+                const currentTheme =
+                    document.documentElement.getAttribute("data-bs-theme");
+
+                if (themeToggle !== null) {
+                    themeToggle.textContent =
+                        currentTheme === "dark" ? "☀️" : "🌙";
+                }
+            }
+
+            updateThemeButton();
+
+            themeToggle.addEventListener("click", function () {
+
+                const currentTheme =
+                    document.documentElement.getAttribute("data-bs-theme");
+
+                const newTheme =
+                    currentTheme === "dark" ? "light" : "dark";
+
+                document.documentElement.setAttribute(
+                    "data-bs-theme",
+                    newTheme
+                );
+
+                localStorage.setItem("theme", newTheme);
+
+                updateThemeButton();
+            });
         }
-
-        updateThemeButton(savedTheme);
-
-        themeToggle.addEventListener("click", function () {
-            const currentTheme =
-                document.documentElement.getAttribute("data-bs-theme");
-
-            const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-            document.documentElement.setAttribute("data-bs-theme", newTheme);
-            localStorage.setItem("theme", newTheme);
-
-            updateThemeButton(newTheme);
-        });
     </script>
 
     @await RenderSectionAsync("Scripts", required: false)

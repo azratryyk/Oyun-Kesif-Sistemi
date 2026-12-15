@@ -235,13 +235,35 @@
             {
                 <div class="card border-0 shadow-sm p-3 mb-3">
 
-                    <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            @if (!string.IsNullOrEmpty(review.User.ProfileImagePath))
+                            {
+                                <img src="@review.User.ProfileImagePath"
+                                     alt="@review.User.Username"
+                                     class="rounded-circle"
+                                     style="width:38px;height:38px;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                                     style="width:38px;height:38px;background:#6550ff;">
+                                    @(review.User.Username.Substring(0, 1).ToUpper())
+                                </div>
+                            }
+
+                            <a asp-controller="Profile"
+                               asp-action="Index"
+                               asp-route-username="@review.User.Username"
+                               class="fw-bold text-decoration-none">
+                                @review.User.Username
+                            </a>
+
+                        </div>
 
                         <strong>⭐ @review.Rating / 5</strong>
-
-                        <small class="text-body-secondary">
-                            @(review.CreatedAt?.ToString("dd.MM.yyyy HH:mm") ?? "")
-                        </small>
 
                     </div>
 
@@ -249,6 +271,10 @@
                     {
                         <p class="mt-2 mb-0">@review.Comment</p>
                     }
+
+                    <small class="text-body-secondary mt-2">
+                        @(review.CreatedAt?.ToString("dd.MM.yyyy HH:mm") ?? "")
+                    </small>
 
                 </div>
             }

@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -93,6 +92,7 @@ namespace NeOynasak.Controllers
 
             ViewBag.Reviews = await _context.Reviews
                 .Where(r => r.GameID == id)
+                .Include(r => r.User)
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
 

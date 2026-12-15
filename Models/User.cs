@@ -13,6 +13,10 @@ namespace NeOynasak.Models
 
         public DateTime? CreatedAt { get; set; }
 
+        public string? Bio { get; set; }
+
+        public string? ProfileImagePath { get; set; }
+
         public ICollection<UserGameStatus> GameStatuses { get; set; }
             = new List<UserGameStatus>();
     }

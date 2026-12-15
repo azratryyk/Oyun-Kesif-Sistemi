@@ -244,6 +244,22 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Aydınlık ve karanlık tema görünümü üzerinde düzenlemeler yapıldı.
 - [x] Oyun durumu kaydetme ve listeleme işlemleri test edildi.
 
+
+### Hafta 11: Profil Yönetimi ve Oyun Kataloğunun Genişletilmesi
+
+- [x] Kullanıcı profil sayfası geliştirildi.
+- [x] Kullanıcı adı düzenleme özelliği eklendi.
+- [x] Profil biyografisi düzenleme özelliği eklendi.
+- [x] Profil fotoğrafı yükleme özelliği geliştirildi.
+- [x] Profil fotoğrafını görüntüleme ve kaldırma işlemleri eklendi.
+- [x] Profil düzenleme işlemleri test edildi.
+- [x] RAWG API üzerinden oyun kataloğu 200 oyuna genişletildi.
+- [x] Tekrar eden oyunların veritabanına yeniden eklenmesi engellendi.
+- [x] RAWG API için oyun arama metodu geliştirildi.
+- [x] Valorant ve League of Legends oyunlarının katalogda bulunması kontrol edildi.
+- [x] Oyun kataloğu ve profil özellikleri test edildi.
+
+
 ## 🧪 Test ve Kontroller
 
 - [x] Oyunların veritabanından listelenmesi kontrol edildi.
@@ -259,7 +275,6 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 
 ## 🚧 Geliştirilmesi Planlanan Özellikler
 
-- Kullanıcı profili sayfasının geliştirilmesi.
 - Kullanıcı tercihlerine göre oyun öneri sistemi.
 - Etiketlere göre oyun keşfetme.
 - Arayüz ve kullanıcı deneyiminin iyileştirilmesi.
@@ -271,5 +286,7 @@ Ne Oynasak? projesi geliştirme aşamasındadır.
 Projenin temel web arayüzü, SQL Server veritabanı bağlantısı, RAWG API entegrasyonu, oyun listeleme ve detay sayfaları, favori sistemi, kullanıcı yorum ve puanlama sistemi ile kullanıcı oyun durumu takibi geliştirilmiştir.
 
 Kullanıcılar oyunları durumlarına göre listelerine ekleyebilmekte ve "Oyunlarım" sayfası üzerinden kayıtlı oyunlarını görüntüleyebilmektedir.
+
+Kullanıcı profil yönetimi, profil fotoğrafı yükleme ve düzenleme özellikleri geliştirilmiştir. RAWG API aracılığıyla oyun kataloğu 200 oyuna genişletilmiş, belirli oyunları arayarak kataloğa ekleyebilmek için arama altyapısı hazırlanmıştır.
 
 Geliştirme sürecinde yeni özelliklerin eklenmesi, mevcut sistemlerin iyileştirilmesi ve test çalışmalarının sürdürülmesi hedeflenmektedir.

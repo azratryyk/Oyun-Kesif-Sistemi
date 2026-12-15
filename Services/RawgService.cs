@@ -16,7 +16,9 @@ namespace NeOynasak.Services
             _configuration = configuration;
         }
 
-        public async Task<JsonDocument> GetGamesAsync(int pageSize = 10)
+        public async Task<JsonDocument> GetGamesAsync(
+            int pageSize = 10,
+            int page = 1)
         {
             string? apiKey = _configuration["RAWG:ApiKey"];
 
@@ -27,10 +29,35 @@ namespace NeOynasak.Services
             }
 
             string url =
-                $"https://api.rawg.io/api/games?key={apiKey}&page_size={pageSize}";
+                $"https://api.rawg.io/api/games?key={apiKey}&page_size={pageSize}&page={page}";
 
             var response = await _httpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
 
+            var json = await response.Content.ReadAsStringAsync();
+
+            return JsonDocument.Parse(json);
+        }
+
+        public async Task<JsonDocument> SearchGamesAsync(
+            string searchTerm,
+            int pageSize = 10)
+        {
+            string? apiKey = _configuration["RAWG:ApiKey"];
+
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                throw new InvalidOperationException(
+                    "RAWG API anahtarı bulunamadı.");
+            }
+
+            string encodedSearch =
+                Uri.EscapeDataString(searchTerm);
+
+            string url =
+                $"https://api.rawg.io/api/games?key={apiKey}&search={encodedSearch}&page_size={pageSize}";
+
+            var response = await _httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
 
             var json = await response.Content.ReadAsStringAsync();
@@ -52,7 +79,6 @@ namespace NeOynasak.Services
                 $"https://api.rawg.io/api/games/{rawgId}?key={apiKey}";
 
             var response = await _httpClient.GetAsync(url);
-
             response.EnsureSuccessStatusCode();
 
             var json = await response.Content.ReadAsStringAsync();
