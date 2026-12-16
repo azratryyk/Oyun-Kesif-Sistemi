@@ -1,3 +1,4 @@
+
 # 🎮 Ne Oynasak?
 
 **Ne Oynasak?**, kullanıcıların ilgi alanlarına ve tercihlerine uygun oyunları keşfetmesini sağlayan web tabanlı bir oyun keşif platformudur.
@@ -29,7 +30,11 @@ Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında 
 - **Yorum ve puanlama:** Kullanıcıların oyunlara 1-5 arasında puan vermesi ve yorum yazabilmesi.
 - **Oyun durumu takibi:** Kullanıcıların oyunları "Oynadım", "Oynuyorum" veya "Oynamak İstiyorum" olarak işaretleyebilmesi.
 - **Oyunlarım sayfası:** Kullanıcıların kendi oyun listelerini görüntüleyebilmesi.
+- **Profil yönetimi:** Kullanıcı adı, biyografi ve profil fotoğrafını düzenleyebilme.
 - **Tema desteği:** Aydınlık ve karanlık tema arasında geçiş yapabilme.
+- **Kişiselleştirilmiş oyun önerileri:** Kullanıcıların favori oyunlarının türlerine göre oyun önerileri sunulması.
+- **Öneri açıklamaları:** Önerilen oyunların hangi tür eşleşmelerine göre seçildiğinin gösterilmesi.
+- **RAWG puanına göre öneri:** Favorisi bulunmayan kullanıcılara yüksek puanlı oyunların sunulması.
 
 ## 🛠️ Kullanılan Teknolojiler
 
@@ -244,7 +249,6 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Aydınlık ve karanlık tema görünümü üzerinde düzenlemeler yapıldı.
 - [x] Oyun durumu kaydetme ve listeleme işlemleri test edildi.
 
-
 ### Hafta 11: Profil Yönetimi ve Oyun Kataloğunun Genişletilmesi
 
 - [x] Kullanıcı profil sayfası geliştirildi.
@@ -259,6 +263,17 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Valorant ve League of Legends oyunlarının katalogda bulunması kontrol edildi.
 - [x] Oyun kataloğu ve profil özellikleri test edildi.
 
+### Hafta 12: Kişiselleştirilmiş Oyun Öneri Sistemi
+
+- [x] Kullanıcıların favori oyunlarından ilgi duydukları türler belirlendi.
+- [x] Favori türlerle eşleşen oyunları öneren sistem geliştirildi.
+- [x] Öneriler eşleşen tür sayısına göre sıralandı.
+- [x] RAWG puanları öneri sıralamasında kullanıldı.
+- [x] Kullanıcının favorilerinde bulunan oyunların önerilerde tekrar gösterilmesi engellendi.
+- [x] Favorisi olmayan kullanıcılar için yüksek puanlı oyun önerileri eklendi.
+- [x] Önerilen oyunların neden seçildiğini açıklayan alan geliştirildi.
+- [x] Ana sayfadaki oyun arama özelliği düzeltildi.
+- [x] Ana sayfa arayüzü sadeleştirildi.
 
 ## 🧪 Test ve Kontroller
 
@@ -272,11 +287,16 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Kullanıcıların oyun durumlarını kaydetmesi test edildi.
 - [x] Oyunlarım sayfasında kayıtlı oyunların listelenmesi kontrol edildi.
 - [x] Aydınlık ve karanlık tema geçişi kontrol edildi.
+- [x] Kişiselleştirilmiş oyun önerileri test edildi.
+- [x] Favori oyunların öneri listesinde tekrar gösterilmediği kontrol edildi.
+- [x] Öneri kartlarındaki açıklamalar kontrol edildi.
+- [x] Favorisi olmayan kullanıcılar için alternatif öneriler kontrol edildi.
+- [x] Ana sayfa oyun arama özelliği test edildi.
 
 ## 🚧 Geliştirilmesi Planlanan Özellikler
 
-- Kullanıcı tercihlerine göre oyun öneri sistemi.
-- Etiketlere göre oyun keşfetme.
+- Oyun etiketlerine göre keşif sistemi.
+- Öneri algoritmasının geliştirilmesi.
 - Arayüz ve kullanıcı deneyiminin iyileştirilmesi.
 
 ## 📌 Proje Durumu
@@ -287,6 +307,10 @@ Projenin temel web arayüzü, SQL Server veritabanı bağlantısı, RAWG API ent
 
 Kullanıcılar oyunları durumlarına göre listelerine ekleyebilmekte ve "Oyunlarım" sayfası üzerinden kayıtlı oyunlarını görüntüleyebilmektedir.
 
-Kullanıcı profil yönetimi, profil fotoğrafı yükleme ve düzenleme özellikleri geliştirilmiştir. RAWG API aracılığıyla oyun kataloğu 200 oyuna genişletilmiş, belirli oyunları arayarak kataloğa ekleyebilmek için arama altyapısı hazırlanmıştır.
+Kullanıcı profil yönetimi, profil fotoğrafı yükleme ve düzenleme özellikleri geliştirilmiştir. RAWG API aracılığıyla oyun kataloğu 200 oyuna genişletilmiş, oyunların puan bilgileri güncellenmiştir.
+
+Kişiselleştirilmiş oyun öneri sistemi ile kullanıcıların favori oyunlarının türlerine göre yeni oyunlar önerilmektedir. Öneriler eşleşen tür sayısı ve RAWG puanına göre sıralanmakta, önerilerin neden gösterildiği kullanıcıya açıklanmaktadır. Favorisi bulunmayan kullanıcılar için yüksek puanlı oyun önerileri sunulmaktadır.
+
+Ana sayfa oyun arama özelliği ve kullanıcı arayüzü de geliştirilmiştir.
 
 Geliştirme sürecinde yeni özelliklerin eklenmesi, mevcut sistemlerin iyileştirilmesi ve test çalışmalarının sürdürülmesi hedeflenmektedir.

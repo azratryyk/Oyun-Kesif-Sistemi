@@ -1,0 +1,123 @@
+﻿@model IEnumerable<NeOynasak.Models.Game>
+
+@{
+    ViewData["Title"] = "Sana Özel Öneriler";
+    var preferredGenres = ViewBag.PreferredGenres as List<string> ?? new List<string>();
+    var recommendationReasons = ViewBag.RecommendationReasons as Dictionary<int, string>
+        ?? new Dictionary<int, string>();
+    bool isFallback = ViewBag.IsFallback ?? false;
+}
+
+<div class="container py-5">
+
+    <div class="mb-5">
+        <h1 class="display-5 fw-bold">🎯 Sana Özel Oyun Önerileri</h1>
+        <p class="lead text-body-secondary">
+            Favori oyunlarından yola çıkarak senin için seçtiklerimiz.
+        </p>
+    </div>
+
+    @if (isFallback)
+    {
+        <div class="alert alert-info">
+            Henüz favori oyunun yok. Şimdilik en yüksek RAWG puanına sahip oyunları senin için listeledik!
+        </div>
+    }
+    else if (preferredGenres.Any())
+    {
+        <div class="mb-4">
+            <h5>İlgilendiğin türler:</h5>
+
+            @foreach (var genre in preferredGenres)
+            {
+                <span class="badge bg-primary me-1 mb-1">@genre</span>
+            }
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var game in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                        @if (game.GameImages != null && game.GameImages.Any())
+                        {
+                            <img src="@game.GameImages.First().ImageURL"
+                                 class="card-img-top"
+                                 alt="@game.GameName"
+                                 style="height:220px; object-fit:cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                 style="height:220px;">
+                                Görsel bulunamadı
+                            </div>
+                        }
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h4 class="card-title">@game.GameName</h4>
+
+                            @if (game.Rating.HasValue)
+                            {
+                                <p class="mb-3">
+                                    ⭐ <strong>@game.Rating.Value.ToString("0.00")</strong>
+                                    <span class="text-body-secondary">/ 5 RAWG</span>
+                                </p>
+                            }
+
+                            <div class="rounded p-3 mb-3"
+                                 style="background-color: var(--bs-tertiary-bg);">
+
+                                <small class="fw-bold d-block mb-1">
+                                    💡 Neden önerildi?
+                                </small>
+
+                                <small class="text-body-secondary">
+                                    @if (recommendationReasons.ContainsKey(game.GameID))
+                                    {
+                                        if (isFallback)
+                                        {
+                                            @recommendationReasons[game.GameID]
+                                        }
+                                        else
+                                        {
+                                            @($"{recommendationReasons[game.GameID]} türündeki favori oyunlarınla eşleşiyor.")
+                                        }
+                                    }
+                                    else
+                                    {
+                                        @("İlgi alanlarına uygun olduğu için önerildi.")
+                                    }
+                                </small>
+                            </div>
+
+                            <div class="mt-auto">
+                                <a asp-controller="Home"
+                                   asp-action="Details"
+                                   asp-route-id="@game.GameID"
+                                   class="btn btn-primary w-100">
+                                    Oyunun Detaylarını Gör →
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Şu an sana uygun oyun bulamadık. Daha fazla oyun favorilerine ekleyebilirsin.
+        </div>
+    }
+
+</div>

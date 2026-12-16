@@ -45,6 +45,11 @@
         .theme-navbar .navbar-toggler {
             border-color: var(--bs-secondary-color);
         }
+
+        .theme-toggle {
+            min-width: 42px;
+            font-size: 1.1rem;
+        }
     </style>
 </head>
 
@@ -68,6 +73,7 @@
 
                 <div class="collapse navbar-collapse" id="navbarNav">
 
+                    <!-- Sol menü -->
                     <ul class="navbar-nav me-auto">
 
                         <li class="nav-item">
@@ -98,34 +104,33 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link"
-                                   asp-controller="UserGameStatus"
-                                   asp-action="MyGames">
-                                    Oyunlarım
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="Profile"
-                                   asp-action="Index"
-                                   asp-route-username="@User.Identity.Name">
-                                    Profilim
+                                   asp-controller="Recommendations"
+                                   asp-action="Index">
+                                     Sana Özel
                                 </a>
                             </li>
                         }
 
                     </ul>
 
-                    <div class="d-flex align-items-center flex-wrap gap-2">
-
-                        <button id="themeToggle"
-                                type="button"
-                                class="btn btn-outline-secondary">
-                            🌙
-                        </button>
+                    <!-- Sağ menü -->
+                    <div class="d-flex align-items-center flex-wrap gap-3">
 
                         @if (User.Identity?.IsAuthenticated == true)
                         {
+                            <a class="nav-link"
+                               asp-controller="UserGameStatus"
+                               asp-action="MyGames">
+                                Oyunlarım
+                            </a>
+
+                            <a class="nav-link"
+                               asp-controller="Profile"
+                               asp-action="Index"
+                               asp-route-username="@User.Identity.Name">
+                                Profilim
+                            </a>
+
                             <span class="theme-nav-text">
                                 Merhaba, @User.Identity.Name!
                             </span>
@@ -158,6 +163,14 @@
                             </a>
                         }
 
+                        <!-- Tema en sağda -->
+                        <button id="themeToggle"
+                                type="button"
+                                class="btn btn-outline-secondary theme-toggle"
+                                title="Tema değiştir">
+                            🌙
+                        </button>
+
                     </div>
                 </div>
             </div>
@@ -184,27 +197,26 @@
     <script>
         const themeToggle = document.getElementById("themeToggle");
 
-        if (themeToggle !== null) {
+        const savedTheme = localStorage.getItem("theme") || "light";
 
-            const savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute(
+            "data-bs-theme",
+            savedTheme
+        );
 
-            document.documentElement.setAttribute(
-                "data-bs-theme",
-                savedTheme
-            );
+        function updateThemeButton() {
+            const currentTheme =
+                document.documentElement.getAttribute("data-bs-theme");
 
-            function updateThemeButton() {
-                const currentTheme =
-                    document.documentElement.getAttribute("data-bs-theme");
-
-                if (themeToggle !== null) {
-                    themeToggle.textContent =
-                        currentTheme === "dark" ? "☀️" : "🌙";
-                }
+            if (themeToggle !== null) {
+                themeToggle.textContent =
+                    currentTheme === "dark" ? "☀️" : "🌙";
             }
+        }
 
-            updateThemeButton();
+        updateThemeButton();
 
+        if (themeToggle !== null) {
             themeToggle.addEventListener("click", function () {
 
                 const currentTheme =

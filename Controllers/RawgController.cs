@@ -366,66 +366,51 @@ namespace NeOynasak.Controllers
             try
             {
                 var games = await _context.Games
-                    .Where(g => g.RawgId.HasValue)
+                    .Where(g => g.RawgId.HasValue && g.Rating == null)
                     .ToListAsync();
 
                 int updatedCount = 0;
+                int failedCount = 0;
 
                 foreach (var game in games)
                 {
-                    using var details =
-                        await _rawgService.GetGameDetailsAsync(game.RawgId!.Value);
-
-                    var data = details.RootElement;
-
-                    if (data.TryGetProperty("description_raw", out var description) &&
-                        description.ValueKind == JsonValueKind.String)
+                    try
                     {
-                        game.Description = description.GetString();
-                    }
+                        using var details =
+                            await _rawgService.GetGameDetailsAsync(game.RawgId!.Value);
 
-                    if (data.TryGetProperty("developers", out var developers) &&
-                        developers.ValueKind == JsonValueKind.Array)
+                        var data = details.RootElement;
+
+                        if (data.TryGetProperty("rating", out var rating) &&
+                            rating.ValueKind == JsonValueKind.Number)
+                        {
+                            game.Rating = rating.GetDecimal();
+                            updatedCount++;
+                        }
+                        else
+                        {
+                            failedCount++;
+                        }
+
+                        await _context.SaveChangesAsync();
+                        await Task.Delay(300);
+                    }
+                    catch
                     {
-                        game.Developer = string.Join(", ",
-                            developers.EnumerateArray()
-                                .Select(d => d.TryGetProperty("name", out var name)
-                                    ? name.GetString()
-                                    : null)
-                                .Where(name => !string.IsNullOrWhiteSpace(name)));
+                        failedCount++;
                     }
-
-                    if (data.TryGetProperty("publishers", out var publishers) &&
-                        publishers.ValueKind == JsonValueKind.Array)
-                    {
-                        game.Publisher = string.Join(", ",
-                            publishers.EnumerateArray()
-                                .Select(p => p.TryGetProperty("name", out var name)
-                                    ? name.GetString()
-                                    : null)
-                                .Where(name => !string.IsNullOrWhiteSpace(name)));
-                    }
-
-                    if (data.TryGetProperty("rating", out var rating) &&
-                        rating.ValueKind == JsonValueKind.Number)
-                    {
-                        game.Rating = rating.GetDecimal();
-                    }
-
-                    updatedCount++;
-
-                    await _context.SaveChangesAsync();
-                    await Task.Delay(300);
                 }
 
                 return Content(
-                    "Detay güncelleme tamamlandı!\n" +
-                    $"İşlenen oyun sayısı: {updatedCount}");
+                    "Eksik puan güncellemesi tamamlandı!\n" +
+                    $"Güncellenen oyun: {updatedCount}\n" +
+                    $"Puan bilgisi alınamayan veya hata oluşan: {failedCount}\n" +
+                    $"Kontrol edilen oyun: {games.Count}");
             }
             catch (Exception ex)
             {
                 return Content(
-                    "Detay güncelleme hatası: " +
+                    "Güncelleme hatası: " +
                     ex.GetBaseException().Message);
             }
         }

@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -20,12 +21,20 @@ namespace NeOynasak.Controllers
             return View();
         }
 
-        public async Task<IActionResult> Games(int? genreId, int? platformId)
+        public async Task<IActionResult> Games(int? genreId, int? platformId, string? search)
         {
             var games = _context.Games
                 .Include(g => g.GameImages)
                 .AsQueryable();
 
+            // Oyun adına göre arama
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                games = games.Where(g =>
+                    g.GameName.Contains(search));
+            }
+
+            // Tür filtresi
             if (genreId.HasValue)
             {
                 games = games.Where(g => _context.GameGenres
@@ -33,12 +42,15 @@ namespace NeOynasak.Controllers
                                gg.GenreID == genreId.Value));
             }
 
+            // Platform filtresi
             if (platformId.HasValue)
             {
                 games = games.Where(g => _context.GamePlatforms
                     .Any(gp => gp.GameID == g.GameID &&
                                gp.PlatformID == platformId.Value));
             }
+
+            ViewBag.Search = search;
 
             ViewBag.Genres = new SelectList(
                 await _context.Genres.ToListAsync(),
