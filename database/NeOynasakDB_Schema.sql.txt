@@ -1,0 +1,313 @@
+/*
+===============================================================================
+NEOYNASAK - VERITABANI SEMASI
+Veritabani: Microsoft SQL Server
+Dosya: NeOynasakDB_Schema.sql.txt
+===============================================================================
+
+BU DOSYA NE ICIN?
+- NeOynasak projesinin veritabani yapisini tek yerde belgelemek ve
+  yeni/bos bir SQL Server kurulumunda tablolarin olusturulmasini saglamak icin
+  hazirlanmistir.
+- Tablolari, sutunlari, veri tiplerini, birincil/yabanci anahtarlari ve
+  veri butunlugu kurallarini tanimlar.
+- RAWG API'den aktarilan 200 oyun gibi uygulama verilerini icermez.
+
+DIKKAT:
+- Bu dosya mevcut veritabanina tekrar tekrar uygulanacak bir guncelleme dosyasi
+  degildir. Tablolar zaten varsa CREATE TABLE komutlari hata verir.
+- Mevcut NeOynasakDB veritabaninda calistirmayin. Mevcut verileri silmez ancak
+  ayni isimli tablolar varsa cakisma olusur.
+- Uygulama kodundaki modeller ve iliskiler temel alinarak duzenlenmistir.
+===============================================================================
+*/
+
+-- Veritabani yoksa olusturur. Varsa yeniden olusturmaz.
+IF DB_ID(N'NeOynasakDB') IS NULL
+BEGIN
+    CREATE DATABASE NeOynasakDB;
+END
+GO
+
+-- Bundan sonraki tablo komutlarini NeOynasakDB veritabaninda calistirir.
+USE NeOynasakDB;
+GO
+
+/*-----------------------------------------------------------------------------
+  1. USERS - KULLANICILAR
+  Amac: Sisteme kayit olan kullanicilarin hesap ve profil bilgilerini saklar.
+
+  Sutunlar:
+  UserID           : Her kullaniciya otomatik verilen benzersiz kimlik.
+  Username         : Kullanici adi.
+  Email            : E-posta adresi; her hesap icin benzersizdir.
+  PasswordHash     : Sifrenin duz metin olmayan, hash'lenmis hali.
+  CreatedAt        : Hesabin olusturulma tarihi.
+  Bio              : Kullanici profilinde gosterdigi kisa biyografi.
+  ProfileImagePath : Yuklenen profil fotografina ait dosya yolu.
+
+  Kisitlamalar:
+  PK_Users         : UserID birincil anahtardir.
+  UQ_Users_Email   : Ayni e-posta ile birden fazla hesap acilmasini engeller.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Users
+(
+    UserID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Users PRIMARY KEY,
+    Username NVARCHAR(50) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    PasswordHash NVARCHAR(255) NOT NULL,
+    CreatedAt DATETIME NULL CONSTRAINT DF_Users_CreatedAt DEFAULT GETDATE(),
+    Bio NVARCHAR(250) NULL,
+    ProfileImagePath NVARCHAR(500) NULL,
+    CONSTRAINT UQ_Users_Email UNIQUE (Email)
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  2. GENRES - OYUN TURLERI
+  Amac: Oyunlarin aksiyon, RPG, korku, strateji gibi turlerini saklar.
+
+  Sutunlar:
+  GenreID   : Oyun turunun benzersiz kimligi.
+  GenreName : Turun adi.
+
+  Kisitlamalar:
+  GenreID birincil anahtardir. GenreName benzersizdir; ayni tur iki kez
+  kaydedilemez.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Genres
+(
+    GenreID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Genres PRIMARY KEY,
+    GenreName NVARCHAR(50) NOT NULL CONSTRAINT UQ_Genres_GenreName UNIQUE
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  3. PLATFORMS - OYUN PLATFORMLARI
+  Amac: PC, PlayStation, Xbox ve Nintendo Switch gibi platformlari saklar.
+
+  Sutunlar:
+  PlatformID   : Platformun benzersiz kimligi.
+  PlatformName : Platformun adi.
+
+  Kisitlamalar:
+  PlatformID birincil anahtardir. PlatformName benzersizdir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Platforms
+(
+    PlatformID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Platforms PRIMARY KEY,
+    PlatformName NVARCHAR(50) NOT NULL CONSTRAINT UQ_Platforms_PlatformName UNIQUE
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  4. GAMES - OYUNLAR
+  Amac: NeOynasak katalogundaki oyunlarin temel bilgilerini saklar.
+        Oyunlar RAWG API araciligiyla da aktarilabilir.
+
+  Sutunlar:
+  GameID      : Oyunun sistem icindeki benzersiz kimligi.
+  RawgId      : Oyunun RAWG servisindeki kimligi; elle eklenen oyunlarda NULL olabilir.
+  GameName    : Oyunun adi.
+  Description : Oyunun aciklamasi.
+  ReleaseDate : Oyunun cikis tarihi.
+  Developer   : Oyunu gelistiren firma veya ekip.
+  Publisher   : Oyunu yayimlayan firma.
+  ImageURL    : Oyunun ana kapak/gorsel adresi.
+  Rating      : RAWG tarafindan saglanan oyun puani.
+
+  Kisitlamalar:
+  GameID birincil anahtardir.
+  RawgId icin NULL olmayan degerlerde benzersiz indeks bulunur. Boylece ayni
+  RAWG oyunu katalogda iki kez olusturulamaz.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Games
+(
+    GameID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Games PRIMARY KEY,
+    RawgId INT NULL,
+    GameName NVARCHAR(150) NOT NULL,
+    Description NVARCHAR(MAX) NULL,
+    ReleaseDate DATE NULL,
+    Developer NVARCHAR(MAX) NULL,
+    Publisher NVARCHAR(MAX) NULL,
+    ImageURL NVARCHAR(500) NULL,
+    Rating DECIMAL(3,2) NULL
+);
+GO
+
+-- RAWG ID'si bulunan oyunlarin tekrar eklenmesini engeller.
+-- RawgId NULL olan manuel oyun kayitlari bu benzersizlik kontrolune dahil degildir.
+CREATE UNIQUE INDEX IX_Games_RawgId
+ON dbo.Games(RawgId)
+WHERE RawgId IS NOT NULL;
+GO
+
+/*-----------------------------------------------------------------------------
+  5. GAMEIMAGES - OYUN GORSELLERI
+  Amac: Bir oyuna ait bir veya birden fazla gorsel adresini saklar.
+
+  Sutunlar:
+  ImageID  : Gorsel kaydinin benzersiz kimligi.
+  GameID   : Gorselin hangi oyuna ait oldugunu belirtir.
+  ImageURL : Gorselin internet adresi.
+
+  Iliski:
+  GameID, Games tablosuna yabanci anahtardir. Bir oyun birden fazla gorsele
+  sahip olabilir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.GameImages
+(
+    ImageID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_GameImages PRIMARY KEY,
+    GameID INT NOT NULL,
+    ImageURL NVARCHAR(500) NOT NULL,
+    CONSTRAINT FK_GameImages_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID)
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  6. GAMEGENRES - OYUN / TUR ILISKISI
+  Amac: Oyunlarla turleri arasindaki coktan-coga iliskiyi kurar.
+        Bir oyun birden fazla ture sahip olabilir; bir tur birden fazla oyunda
+        kullanilabilir.
+
+  Sutunlar:
+  GameID  : Iliskilendirilen oyun.
+  GenreID : Iliskilendirilen tur.
+
+  Kisitlamalar:
+  GameID + GenreID birlikte birlesik birincil anahtardir. Ayni oyun-tur
+  iliskisinin iki kez eklenmesini engeller.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.GameGenres
+(
+    GameID INT NOT NULL,
+    GenreID INT NOT NULL,
+    CONSTRAINT PK_GameGenres PRIMARY KEY (GameID, GenreID),
+    CONSTRAINT FK_GameGenres_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID),
+    CONSTRAINT FK_GameGenres_Genres FOREIGN KEY (GenreID) REFERENCES dbo.Genres(GenreID)
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  7. GAMEPLATFORMS - OYUN / PLATFORM ILISKISI
+  Amac: Hangi oyunun hangi platformlarda bulundugunu tutar.
+        Bir oyun birden fazla platformda olabilir.
+
+  Sutunlar:
+  GameID     : Iliskilendirilen oyun.
+  PlatformID : Iliskilendirilen platform.
+
+  Kisitlamalar:
+  GameID + PlatformID birlikte birlesik birincil anahtardir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.GamePlatforms
+(
+    GameID INT NOT NULL,
+    PlatformID INT NOT NULL,
+    CONSTRAINT PK_GamePlatforms PRIMARY KEY (GameID, PlatformID),
+    CONSTRAINT FK_GamePlatforms_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID),
+    CONSTRAINT FK_GamePlatforms_Platforms FOREIGN KEY (PlatformID) REFERENCES dbo.Platforms(PlatformID)
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  8. FAVORITES - KULLANICI FAVORILERI
+  Amac: Kullanicilarin favorilerine ekledigi oyunlari saklar.
+
+  Sutunlar:
+  UserID  : Favoriyi ekleyen kullanici.
+  GameID  : Favorilere eklenen oyun.
+  AddedAt : Favoriye eklenme tarihi.
+
+  Kisitlamalar:
+  UserID + GameID birlesik birincil anahtardir. Bir kullanici ayni oyunu
+  favorilerine bir kez ekleyebilir.
+  UserID ve GameID ilgili tablolara yabanci anahtardir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Favorites
+(
+    UserID INT NOT NULL,
+    GameID INT NOT NULL,
+    AddedAt DATETIME NULL CONSTRAINT DF_Favorites_AddedAt DEFAULT GETDATE(),
+    CONSTRAINT PK_Favorites PRIMARY KEY (UserID, GameID),
+    CONSTRAINT FK_Favorites_Users FOREIGN KEY (UserID) REFERENCES dbo.Users(UserID),
+    CONSTRAINT FK_Favorites_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID)
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  9. REVIEWS - OYUN YORUMLARI VE KULLANICI PUANLARI
+  Amac: Kullanicilarin oyunlara verdigi puanlari ve yazdiklari yorumlari saklar.
+
+  Sutunlar:
+  ReviewID  : Yorum kaydinin benzersiz kimligi.
+  UserID    : Yorumu yazan kullanici.
+  GameID    : Yorum yapilan oyun.
+  Rating    : Kullanici puani (1-10 arasi).
+  Comment   : Kullanici yorumu.
+  CreatedAt : Yorumun olusturulma tarihi.
+
+  Kisitlamalar:
+  Rating icin CHECK kosulu 1-10 araligini zorunlu tutar.
+  UserID + GameID UNIQUE oldugu icin bir kullanici ayni oyuna tek yorum/puan
+  kaydi birakabilir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Reviews
+(
+    ReviewID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Reviews PRIMARY KEY,
+    UserID INT NOT NULL,
+    GameID INT NOT NULL,
+    Rating INT NOT NULL,
+    Comment NVARCHAR(1000) NULL,
+    CreatedAt DATETIME NULL CONSTRAINT DF_Reviews_CreatedAt DEFAULT GETDATE(),
+    CONSTRAINT CK_Reviews_Rating CHECK (Rating BETWEEN 1 AND 10),
+    CONSTRAINT UQ_Reviews_User_Game UNIQUE (UserID, GameID),
+    CONSTRAINT FK_Reviews_Users FOREIGN KEY (UserID) REFERENCES dbo.Users(UserID),
+    CONSTRAINT FK_Reviews_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID)
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  10. USERGAMESTATUS - KULLANICININ OYUN DURUMU
+  Amac: Kullaniciya, her oyun icin kendi oynama durumunu takip etme imkani verir.
+
+  Sutunlar:
+  UserID    : Oyunun durumunu belirleyen kullanici.
+  GameID    : Durumu takip edilen oyun.
+  Status    : Oynanacak, Oynaniyor, Tamamlandi veya Birakildi.
+  UpdatedAt : Durumun son guncellenme tarihi.
+
+  Kisitlamalar:
+  UserID + GameID birlesik birincil anahtardir. Kullanici bir oyunun durumunu
+  tek kayit uzerinden gunceller.
+  CHECK kosulu Status alaninda yalnizca izin verilen degerlere izin verir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.UserGameStatus
+(
+    UserID INT NOT NULL,
+    GameID INT NOT NULL,
+    Status NVARCHAR(30) NOT NULL,
+    UpdatedAt DATETIME NULL CONSTRAINT DF_UserGameStatus_UpdatedAt DEFAULT GETDATE(),
+    CONSTRAINT PK_UserGameStatus PRIMARY KEY (UserID, GameID),
+    CONSTRAINT FK_UserGameStatus_Users FOREIGN KEY (UserID) REFERENCES dbo.Users(UserID),
+    CONSTRAINT FK_UserGameStatus_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID),
+    CONSTRAINT CK_UserGameStatus_Status
+        CHECK (Status IN (N'Oynanacak', N'Oynanıyor', N'Tamamlandı', N'Bırakıldı'))
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  TABLO OZETI
+  Users          : Kullanici hesaplari ve profil bilgileri.
+  Genres         : Oyun turleri.
+  Platforms      : Oyun platformlari.
+  Games          : Oyun katalogu ve RAWG bilgileri.
+  GameImages     : Oyunlara ait gorseller.
+  GameGenres     : Oyun-tur iliskileri.
+  GamePlatforms  : Oyun-platform iliskileri.
+  Favorites      : Kullanici favorileri.
+  Reviews        : Oyun yorumlari ve kullanici puanlari.
+  UserGameStatus : Kullanici bazli oynama listesi/durumu.
+
+  Not: Bu dosya semayi olusturur; RAWG API'den oyun verisi indirmez.
+-----------------------------------------------------------------------------*/
