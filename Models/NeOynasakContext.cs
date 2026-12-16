@@ -21,6 +21,10 @@ namespace NeOynasak.Models
         public DbSet<Review> Reviews { get; set; }
         public DbSet<UserGameStatus> UserGameStatuses { get; set; }
 
+        // Oyun etiketleri
+        public DbSet<Tag> Tags { get; set; }
+        public DbSet<GameTag> GameTags { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -103,6 +107,29 @@ namespace NeOynasak.Models
                 .HasOne(s => s.Game)
                 .WithMany()
                 .HasForeignKey(s => s.GameID);
+
+            // Etiket tablosu
+            modelBuilder.Entity<Tag>()
+                .HasKey(t => t.TagID);
+
+            modelBuilder.Entity<Tag>()
+                .Property(t => t.TagName)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            // Oyun - etiket çoktan çoğa ilişkisi
+            modelBuilder.Entity<GameTag>()
+                .HasKey(gt => new { gt.GameID, gt.TagID });
+
+            modelBuilder.Entity<GameTag>()
+                .HasOne<Game>()
+                .WithMany()
+                .HasForeignKey(gt => gt.GameID);
+
+            modelBuilder.Entity<GameTag>()
+                .HasOne<Tag>()
+                .WithMany()
+                .HasForeignKey(gt => gt.TagID);
         }
     }
 }

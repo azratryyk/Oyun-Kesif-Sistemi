@@ -296,6 +296,50 @@ CREATE TABLE dbo.UserGameStatus
 );
 GO
 
+
+/*-----------------------------------------------------------------------------
+  11. TAGS - OYUN ETIKETLERI
+  Amac: Oyunlari acik dunya, hikaye odakli, co-op, hayatta kalma gibi
+        oynanis/icerik etiketleriyle siniflandirmak.
+
+  Sutunlar:
+  TagID   : Etiketin benzersiz kimligi.
+  TagName : Etiket adi.
+
+  Kisitlamalar:
+  TagID birincil anahtardir. TagName benzersizdir.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.Tags
+(
+    TagID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Tags PRIMARY KEY,
+    TagName NVARCHAR(50) NOT NULL CONSTRAINT UQ_Tags_TagName UNIQUE
+);
+GO
+
+/*-----------------------------------------------------------------------------
+  12. GAMETAGS - OYUN / ETIKET ILISKISI
+  Amac: Oyunlarla etiketler arasindaki coktan-coga iliskiyi kurar.
+        Bir oyun birden fazla etikete sahip olabilir; bir etiket birden
+        fazla oyunda kullanilabilir.
+
+  Sutunlar:
+  GameID : Iliskilendirilen oyun; Games tablosuna yabanci anahtar.
+  TagID  : Iliskilendirilen etiket; Tags tablosuna yabanci anahtar.
+
+  Kisitlamalar:
+  GameID + TagID birlikte birlesik birincil anahtardir. Ayni oyun-etiket
+  iliskisinin iki kez eklenmesini engeller.
+-----------------------------------------------------------------------------*/
+CREATE TABLE dbo.GameTags
+(
+    GameID INT NOT NULL,
+    TagID INT NOT NULL,
+    CONSTRAINT PK_GameTags PRIMARY KEY (GameID, TagID),
+    CONSTRAINT FK_GameTags_Games FOREIGN KEY (GameID) REFERENCES dbo.Games(GameID),
+    CONSTRAINT FK_GameTags_Tags FOREIGN KEY (TagID) REFERENCES dbo.Tags(TagID)
+);
+GO
+
 /*-----------------------------------------------------------------------------
   TABLO OZETI
   Users          : Kullanici hesaplari ve profil bilgileri.
@@ -308,6 +352,8 @@ GO
   Favorites      : Kullanici favorileri.
   Reviews        : Oyun yorumlari ve kullanici puanlari.
   UserGameStatus : Kullanici bazli oynama listesi/durumu.
+  Tags           : Oyun etiketleri.
+  GameTags       : Oyun-etiket iliskileri.
 
   Not: Bu dosya semayi olusturur; RAWG API'den oyun verisi indirmez.
 -----------------------------------------------------------------------------*/

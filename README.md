@@ -1,11 +1,10 @@
-
 # 🎮 Ne Oynasak?
 
 **Ne Oynasak?**, kullanıcıların ilgi alanlarına ve tercihlerine uygun oyunları keşfetmesini sağlayan web tabanlı bir oyun keşif platformudur.
 
-Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında detaylı bilgi edinme, favorilere ekleme, kullanıcı yorumlarını görüntüleme ve oyun durumlarını takip etme imkânı sunar.
+Proje; oyunları tür, platform ve etiketlere göre inceleme, oyunlar hakkında detaylı bilgi edinme, favorilere ekleme, kullanıcı yorumlarını görüntüleme, oyun durumlarını takip etme ve kişiselleştirilmiş oyun önerileri alma imkânı sunar.
 
-## İçindekiler
+## 📑 İçindekiler
 
 1. [Projenin Özellikleri](#-projenin-özellikleri)
 2. [Kullanılan Teknolojiler](#-kullanılan-teknolojiler)
@@ -15,24 +14,24 @@ Proje, oyunları farklı tür ve platformlara göre inceleme, oyunlar hakkında 
 6. [Kurulum](#-kurulum)
 7. [Haftalık İlerleme](#-haftalık-ilerleme)
 8. [Test ve Kontroller](#-test-ve-kontroller)
-9. [Geliştirilmesi Planlanan Özellikler](#-geliştirilmesi-planlanan-özellikler)
-10. [Proje Durumu](#-proje-durumu)
+9. [Proje Durumu](#-proje-durumu)
 
 ## 🎯 Projenin Özellikleri
 
 - **Oyun listeleme:** Veritabanında bulunan oyunları görüntüleme.
 - **Oyun arama:** Oyun adına göre arama yapabilme.
 - **Filtreleme:** Oyunları tür ve platformlarına göre filtreleme.
+- **Etiket bazlı keşif:** Oyunları Açık Dünya, Hikâye Odaklı, Co-op, Hayatta Kalma, Zorlayıcı, Ücretsiz, Rekabetçi ve Sandbox gibi etiketlere göre keşfetme.
 - **Oyun detayları:** Oyun açıklaması, geliştirici, yayıncı, çıkış tarihi ve puan bilgilerini görüntüleme.
 - **Oyun görselleri:** Oyunlara ait görselleri ve galeri alanını görüntüleme.
-- **Favoriler:** Kullanıcıların beğendikleri oyunları favorilerine ekleyebilmesi ve favori listesini görüntüleyebilmesi.
+- **Favoriler:** Beğenilen oyunları favorilere ekleme ve favori listesini görüntüleme.
 - **Kullanıcı sistemi:** Kayıt ve giriş işlemleri.
-- **Yorum ve puanlama:** Kullanıcıların oyunlara 1-5 arasında puan vermesi ve yorum yazabilmesi.
-- **Oyun durumu takibi:** Kullanıcıların oyunları "Oynadım", "Oynuyorum" veya "Oynamak İstiyorum" olarak işaretleyebilmesi.
-- **Oyunlarım sayfası:** Kullanıcıların kendi oyun listelerini görüntüleyebilmesi.
+- **Yorum ve puanlama:** Oyunlara 1-5 arasında puan verme ve yorum yazabilme.
+- **Oyun durumu takibi:** Oyunları Oynanıyor, Oynanacak, Tamamlandı veya Bırakıldı olarak işaretleyebilme.
+- **Oyunlarım:** Kullanıcının kendi oyun listesini görüntüleyebilmesi.
 - **Profil yönetimi:** Kullanıcı adı, biyografi ve profil fotoğrafını düzenleyebilme.
 - **Tema desteği:** Aydınlık ve karanlık tema arasında geçiş yapabilme.
-- **Kişiselleştirilmiş oyun önerileri:** Kullanıcıların favori oyunlarının türlerine göre oyun önerileri sunulması.
+- **Kişiselleştirilmiş oyun önerileri:** Favori oyunların türlerine göre oyun önerileri sunulması.
 - **Öneri açıklamaları:** Önerilen oyunların hangi tür eşleşmelerine göre seçildiğinin gösterilmesi.
 - **RAWG puanına göre öneri:** Favorisi bulunmayan kullanıcılara yüksek puanlı oyunların sunulması.
 
@@ -57,7 +56,7 @@ Proje, ASP.NET Core MVC mimarisi kullanılarak geliştirilmiştir.
 
 | Katman | Sorumluluk |
 |---|---|
-| Models | Oyun, kullanıcı, yorum ve diğer veri modelleri |
+| Models | Oyun, kullanıcı, yorum, etiket ve diğer veri modelleri |
 | Views | Kullanıcı arayüzü ve sayfaların görüntülenmesi |
 | Controllers | Kullanıcı isteklerinin ve uygulama işlemlerinin yönetilmesi |
 | Data | Veritabanı bağlantısı ve Entity Framework Core işlemleri |
@@ -93,9 +92,17 @@ Kullanıcıya Gösterilen Sonuç
 
 Projede Microsoft SQL Server kullanılarak ilişkisel bir veritabanı oluşturulmuştur.
 
-Veritabanı adı: `NeOynasakDB`
+**Veritabanı adı:** `NeOynasakDB`
 
-### Temel Tablolar
+### Veritabanı ER Diyagramı
+
+Projenin güncel ER diyagramı aşağıda gösterilmiştir.
+
+![NeOynasakDB ER Diyagramı](database/NeOynasakDB_ER_Diyagrami.png)
+
+### Veritabanı Tabloları
+
+Veritabanında toplam 12 tablo bulunmaktadır.
 
 | Tablo | Açıklama |
 |---|---|
@@ -108,9 +115,39 @@ Veritabanı adı: `NeOynasakDB`
 | Favorites | Kullanıcı favorileri |
 | Reviews | Kullanıcı yorumları ve puanları |
 | GameImages | Oyun görselleri |
+| UserGameStatus | Kullanıcıların oyun durumları |
 | Tags | Oyun etiketleri |
 | GameTags | Oyun ve etiket ilişkileri |
-| UserGameStatus | Kullanıcıların oyun durumları |
+
+### Etiket Sistemi
+
+Oyunların yalnızca türlerine göre değil, oynanış özelliklerine göre de keşfedilebilmesi için etiket sistemi geliştirilmiştir.
+
+Projede kullanılan 10 etiket:
+
+- Açık Dünya
+- Hikâye Odaklı
+- Tek Oyunculu
+- Çok Oyunculu
+- Co-op
+- Hayatta Kalma
+- Zorlayıcı
+- Ücretsiz
+- Rekabetçi
+- Sandbox
+
+`GameTags` ara tablosu sayesinde oyunlar ile etiketler arasında çoktan çoğa (N-N) ilişki kurulmuştur.
+
+### Veritabanı Dosyaları
+
+`database` klasöründe aşağıdaki dosyalar bulunmaktadır:
+
+| Dosya | Açıklama |
+|---|---|
+| `NeOynasakDB_Schema.sql.txt` | Veritabanı tablolarının oluşturulması için SQL şeması |
+| `NeOynasakDB_TagData.sql` | Etiketlerin ve oyun-etiket eşleşmelerinin eklenmesi |
+| `NeOynasakDB_ER_Diyagrami.png` | Güncel veritabanı ER diyagramı |
+| `Eski_SQL_Dosyaları/` | Önceki SQL çalışmalarına ait dosyalar |
 
 ## 🌐 Veri Kaynağı
 
@@ -130,6 +167,8 @@ API üzerinden alınan veriler:
 - Oyun görselleri
 
 Alınan oyun verileri SQL Server veritabanına aktarılmakta ve web arayüzünde görüntülenmektedir.
+
+Oyun kataloğunda toplam **202 oyun** bulunmaktadır.
 
 API anahtarı uygulama yapılandırması üzerinden kullanılmaktadır. Güvenlik amacıyla API anahtarı kaynak kodunda veya GitHub deposunda paylaşılmamalıdır.
 
@@ -157,7 +196,11 @@ cd Oyun-Kesif-Sistemi
 
 ### 3. Veritabanı Yapılandırması
 
-SQL Server üzerinde `NeOynasakDB` veritabanı oluşturulmalı ve uygulamanın bağlantı ayarları yapılandırılmalıdır.
+SQL Server üzerinde `NeOynasakDB` veritabanı oluşturulmalıdır.
+
+`database` klasöründeki SQL şema dosyası kullanılarak tablolar oluşturulabilir. Oyun verileri aktarıldıktan sonra `NeOynasakDB_TagData.sql` dosyası çalıştırılarak etiketler ve oyun-etiket ilişkileri eklenebilir.
+
+Uygulamanın bağlantı ayarları kendi SQL Server ortamınıza göre yapılandırılmalıdır.
 
 ### 4. RAWG API Yapılandırması
 
@@ -238,15 +281,11 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 ### Hafta 10: Kullanıcı Oyun Durumu ve Oyunlarım Sayfası
 
 - [x] Kullanıcıların oyun durumlarını belirleyebilmesi sağlandı.
-- [x] "Oynadım", "Oynuyorum" ve "Oynamak İstiyorum" durumları eklendi.
+- [x] Oynanıyor, Oynanacak, Tamamlandı ve Bırakıldı durumları eklendi.
 - [x] Kullanıcı oyun durumları için `UserGameStatus` modeli oluşturuldu.
 - [x] Oyun durumları SQL Server veritabanına kaydedildi.
-- [x] Entity Framework Core üzerinde kullanıcı ve oyun ilişkileri yapılandırıldı.
 - [x] Oyun detay sayfasına oyun durumu seçme alanı eklendi.
-- [x] Kullanıcıların oyunlarını görüntüleyebileceği "Oyunlarım" sayfası oluşturuldu.
-- [x] Oyunlarım sayfasında oyun görselleri, isimleri ve güncelleme tarihleri gösterildi.
-- [x] Navbar'a giriş yapan kullanıcılar için "Oyunlarım" bağlantısı eklendi.
-- [x] Aydınlık ve karanlık tema görünümü üzerinde düzenlemeler yapıldı.
+- [x] Kullanıcıların oyunlarını görüntüleyebileceği Oyunlarım sayfası oluşturuldu.
 - [x] Oyun durumu kaydetme ve listeleme işlemleri test edildi.
 
 ### Hafta 11: Profil Yönetimi ve Oyun Kataloğunun Genişletilmesi
@@ -256,10 +295,8 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Profil biyografisi düzenleme özelliği eklendi.
 - [x] Profil fotoğrafı yükleme özelliği geliştirildi.
 - [x] Profil fotoğrafını görüntüleme ve kaldırma işlemleri eklendi.
-- [x] Profil düzenleme işlemleri test edildi.
-- [x] RAWG API üzerinden oyun kataloğu 200 oyuna genişletildi.
+- [x] RAWG API üzerinden oyun kataloğu genişletildi.
 - [x] Tekrar eden oyunların veritabanına yeniden eklenmesi engellendi.
-- [x] RAWG API için oyun arama metodu geliştirildi.
 - [x] Valorant ve League of Legends oyunlarının katalogda bulunması kontrol edildi.
 - [x] Oyun kataloğu ve profil özellikleri test edildi.
 
@@ -269,11 +306,29 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Favori türlerle eşleşen oyunları öneren sistem geliştirildi.
 - [x] Öneriler eşleşen tür sayısına göre sıralandı.
 - [x] RAWG puanları öneri sıralamasında kullanıldı.
-- [x] Kullanıcının favorilerinde bulunan oyunların önerilerde tekrar gösterilmesi engellendi.
+- [x] Favorilerde bulunan oyunların önerilerde tekrar gösterilmesi engellendi.
 - [x] Favorisi olmayan kullanıcılar için yüksek puanlı oyun önerileri eklendi.
 - [x] Önerilen oyunların neden seçildiğini açıklayan alan geliştirildi.
 - [x] Ana sayfadaki oyun arama özelliği düzeltildi.
 - [x] Ana sayfa arayüzü sadeleştirildi.
+- [x] Navbar bağlantıları düzenlendi.
+
+### Hafta 13: Etiket Bazlı Oyun Keşif Sistemi ve Son Düzenlemeler
+
+- [x] `Tags` modeli oluşturuldu.
+- [x] `GameTag` ara modeli oluşturuldu.
+- [x] Entity Framework Core üzerinde etiket ilişkileri yapılandırıldı.
+- [x] SQL Server üzerinde `Tags` ve `GameTags` tabloları kullanıma alındı.
+- [x] 10 farklı oyun etiketi oluşturuldu.
+- [x] Oyunlara etiket atamaları yapıldı.
+- [x] Etiket bazlı oyun keşif sayfası geliştirildi.
+- [x] Etiketlere göre filtreleme özelliği eklendi.
+- [x] Oyun detay sayfasında etiketler gösterildi.
+- [x] Favoriler sayfasındaki oyun kartları düzenlendi.
+- [x] Etiket dağılımları SQL sorgularıyla kontrol edildi.
+- [x] Veritabanı ER diyagramı yeni tablolarla güncellendi.
+- [x] SQL şema ve etiket veri dosyaları düzenlendi.
+- [x] README dosyası güncellendi.
 
 ## 🧪 Test ve Kontroller
 
@@ -289,28 +344,20 @@ Visual Studio üzerinden proje açılarak çalıştırılabilir.
 - [x] Aydınlık ve karanlık tema geçişi kontrol edildi.
 - [x] Kişiselleştirilmiş oyun önerileri test edildi.
 - [x] Favori oyunların öneri listesinde tekrar gösterilmediği kontrol edildi.
-- [x] Öneri kartlarındaki açıklamalar kontrol edildi.
-- [x] Favorisi olmayan kullanıcılar için alternatif öneriler kontrol edildi.
 - [x] Ana sayfa oyun arama özelliği test edildi.
-
-## 🚧 Geliştirilmesi Planlanan Özellikler
-
-- Oyun etiketlerine göre keşif sistemi.
-- Öneri algoritmasının geliştirilmesi.
-- Arayüz ve kullanıcı deneyiminin iyileştirilmesi.
+- [x] Etiket bazlı keşif sayfası test edildi.
+- [x] Etiket filtrelerinin doğru oyunları listelemesi kontrol edildi.
+- [x] Oyun detaylarında etiketlerin görüntülenmesi kontrol edildi.
+- [x] Etiket tabloları ve ilişkileri SQL sorgularıyla kontrol edildi.
 
 ## 📌 Proje Durumu
 
-Ne Oynasak? projesi geliştirme aşamasındadır.
+Ne Oynasak? projesinin temel geliştirme aşamaları tamamlanmıştır.
 
-Projenin temel web arayüzü, SQL Server veritabanı bağlantısı, RAWG API entegrasyonu, oyun listeleme ve detay sayfaları, favori sistemi, kullanıcı yorum ve puanlama sistemi ile kullanıcı oyun durumu takibi geliştirilmiştir.
+Proje kapsamında ASP.NET Core MVC tabanlı web arayüzü, SQL Server veritabanı bağlantısı, RAWG API entegrasyonu, oyun listeleme ve detay sayfaları, favori sistemi, kullanıcı yorum ve puanlama sistemi, oyun durumu takibi ve profil yönetimi geliştirilmiştir.
 
-Kullanıcılar oyunları durumlarına göre listelerine ekleyebilmekte ve "Oyunlarım" sayfası üzerinden kayıtlı oyunlarını görüntüleyebilmektedir.
+Kişiselleştirilmiş oyun öneri sistemi ile kullanıcıların favori oyunlarının türlerine göre yeni oyunlar önerilmektedir. Ayrıca etiket bazlı keşif sistemi sayesinde oyunlar farklı oynanış ve içerik özelliklerine göre filtrelenebilmektedir.
 
-Kullanıcı profil yönetimi, profil fotoğrafı yükleme ve düzenleme özellikleri geliştirilmiştir. RAWG API aracılığıyla oyun kataloğu 200 oyuna genişletilmiş, oyunların puan bilgileri güncellenmiştir.
+Veritabanı 12 tablodan oluşmakta ve oyun kataloğunda 202 oyun bulunmaktadır.
 
-Kişiselleştirilmiş oyun öneri sistemi ile kullanıcıların favori oyunlarının türlerine göre yeni oyunlar önerilmektedir. Öneriler eşleşen tür sayısı ve RAWG puanına göre sıralanmakta, önerilerin neden gösterildiği kullanıcıya açıklanmaktadır. Favorisi bulunmayan kullanıcılar için yüksek puanlı oyun önerileri sunulmaktadır.
-
-Ana sayfa oyun arama özelliği ve kullanıcı arayüzü de geliştirilmiştir.
-
-Geliştirme sürecinde yeni özelliklerin eklenmesi, mevcut sistemlerin iyileştirilmesi ve test çalışmalarının sürdürülmesi hedeflenmektedir.
+Projenin temel özellikleri test edilmiş, veritabanı dokümantasyonu ve ER diyagramı güncellenmiştir.

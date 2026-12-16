@@ -27,14 +27,12 @@ namespace NeOynasak.Controllers
                 .Include(g => g.GameImages)
                 .AsQueryable();
 
-            // Oyun adına göre arama
             if (!string.IsNullOrWhiteSpace(search))
             {
                 games = games.Where(g =>
                     g.GameName.Contains(search));
             }
 
-            // Tür filtresi
             if (genreId.HasValue)
             {
                 games = games.Where(g => _context.GameGenres
@@ -42,7 +40,6 @@ namespace NeOynasak.Controllers
                                gg.GenreID == genreId.Value));
             }
 
-            // Platform filtresi
             if (platformId.HasValue)
             {
                 games = games.Where(g => _context.GamePlatforms
@@ -75,6 +72,42 @@ namespace NeOynasak.Controllers
             return View(await games.ToListAsync());
         }
 
+        // Etiketlere göre oyun keşfetme
+        public async Task<IActionResult> Explore(int? tagId)
+        {
+            var tags = await _context.Tags
+                .OrderBy(t => t.TagName)
+                .ToListAsync();
+
+            var games = _context.Games
+                .Include(g => g.GameImages)
+                .Where(g => _context.GameTags
+                    .Any(gt => gt.GameID == g.GameID))
+                .AsQueryable();
+
+            if (tagId.HasValue)
+            {
+                games = games.Where(g => _context.GameTags
+                    .Any(gt => gt.GameID == g.GameID &&
+                               gt.TagID == tagId.Value));
+
+                ViewBag.SelectedTag = tags
+                    .FirstOrDefault(t => t.TagID == tagId.Value)?.TagName;
+            }
+            else
+            {
+                ViewBag.SelectedTag = "Tüm Etiketler";
+            }
+
+            ViewBag.Tags = tags;
+            ViewBag.SelectedTagId = tagId;
+
+            return View(await games
+                .OrderBy(g => g.GameName)
+                .ToListAsync());
+        }
+
+        // Oyun detayları
         public async Task<IActionResult> Details(int id)
         {
             var game = await _context.Games
@@ -100,6 +133,16 @@ namespace NeOynasak.Controllers
                     gp => gp.PlatformID,
                     p => p.PlatformID,
                     (gp, p) => p.PlatformName)
+                .ToListAsync();
+
+            // Oyuna ait etiketleri getir
+            ViewBag.GameTags = await _context.GameTags
+                .Where(gt => gt.GameID == id)
+                .Join(
+                    _context.Tags,
+                    gt => gt.TagID,
+                    t => t.TagID,
+                    (gt, t) => t.TagName)
                 .ToListAsync();
 
             ViewBag.Reviews = await _context.Reviews

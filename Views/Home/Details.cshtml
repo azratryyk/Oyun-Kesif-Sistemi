@@ -5,6 +5,8 @@
 
     var genres = ViewBag.GameGenres as List<string> ?? new List<string>();
     var platforms = ViewBag.GamePlatforms as List<string> ?? new List<string>();
+    var tags = ViewBag.GameTags as List<string> ?? new List<string>();
+
     var reviews = ViewBag.Reviews as List<NeOynasak.Models.Review>
                   ?? new List<NeOynasak.Models.Review>();
 }
@@ -70,6 +72,21 @@
                         @foreach (var platform in platforms)
                         {
                             <span class="badge bg-secondary">@platform</span>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (tags.Any())
+            {
+                <div class="mb-3">
+                    <strong>🏷️ Oyun Etiketleri:</strong>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        @foreach (var tag in tags)
+                        {
+                            <span class="badge rounded-pill bg-success px-3 py-2">
+                                @tag
+                            </span>
                         }
                     </div>
                 </div>
